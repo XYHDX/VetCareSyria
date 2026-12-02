@@ -67,35 +67,26 @@ body {
 }
 
 @layer utilities {
-  /* Chicken-footprint grid — the main brand pattern (quiet, safe under text) */
+  /* Chicken-footprint trails: prints walk diagonally (never in straight rows or columns) */
   .bg-prints-deep {
     background-color: #0c4a53;
-    background-image: url('/brand/pattern/footprint-grid-deep.svg');
-    background-size: 64px 64px;
+    background-image: url('/brand/pattern/footprint-diag-deep.svg');
+    background-size: 180px 240px;
   }
   .bg-prints-teal {
     background-color: #126f7c;
-    background-image: url('/brand/pattern/footprint-grid-teal.svg');
-    background-size: 64px 64px;
+    background-image: url('/brand/pattern/footprint-diag-teal.svg');
+    background-size: 180px 240px;
   }
   .bg-prints-cream {
     background-color: #f4efe6;
-    background-image: url('/brand/pattern/footprint-grid-cream.svg');
-    background-size: 64px 64px;
+    background-image: url('/brand/pattern/footprint-diag-cream.svg');
+    background-size: 180px 240px;
   }
-  /* walking band: one left + one right print per tile, so spacing is perfectly even */
-  .band-prints-deep {
-    background-image: url('/brand/pattern/footprint-band-deep.svg');
-    background-size: 120px 48px;
-    background-repeat: repeat-x;
-    animation: prints-walk 9s linear infinite;
-  }
-  @keyframes prints-walk {
-    from { background-position: 0 0; }
-    to { background-position: 120px 0; }
-  }
-  html[dir='rtl'] .band-prints-deep {
-    transform: scaleX(-1);
+  html[dir='rtl'] .bg-prints-deep,
+  html[dir='rtl'] .bg-prints-teal,
+  html[dir='rtl'] .bg-prints-cream {
+    background-position: right top;
   }
   .eyebrow {
     @apply text-xs font-bold uppercase tracking-[0.28em];

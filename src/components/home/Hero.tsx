@@ -5,7 +5,7 @@ import { motion } from 'motion/react';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import HeroVisual from '@/components/home/HeroVisual';
-import { WalkingTrail } from '@/components/motion/Footprints';
+import { Trail } from '@/components/motion/Footprints';
 import { WordRise } from '@/components/motion/Motion';
 
 const Hero = () => {
@@ -14,8 +14,21 @@ const Hero = () => {
   const Arrow = isArabic ? ArrowLeft : ArrowRight;
 
   return (
-    <section id="home" dir={isArabic ? 'rtl' : 'ltr'} className="relative overflow-hidden bg-prints-deep scroll-mt-28 text-white">
-      <div className="container relative mx-auto grid items-center gap-8 px-4 pb-8 pt-10 md:pt-14 lg:h-[calc(100svh-15.5rem)] lg:min-h-[460px] lg:max-h-[720px] lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:pb-14 lg:pt-8">
+    <section id="home" dir={isArabic ? 'rtl' : 'ltr'} className="relative isolate overflow-hidden bg-vcs-deep scroll-mt-28 text-white">
+      {/* motion only: chickens walk diagonally across the hero — no fixed pattern behind the text */}
+      <svg
+        viewBox="0 0 1600 900"
+        preserveAspectRatio="xMidYMid slice"
+        className="pointer-events-none absolute inset-0 -z-10 h-full w-full"
+        style={isArabic ? { transform: 'scaleX(-1)' } : undefined}
+        aria-hidden
+      >
+        <Trail from={[-60, 980]} heading={58} steps={24} opacity={0.16} seed={1} />
+        <Trail from={[620, 980]} heading={34} steps={16} opacity={0.14} seed={2} delay={2.4} />
+        <Trail from={[1700, 120]} heading={236} steps={20} opacity={0.14} seed={3} delay={4.8} />
+        <Trail from={[1080, -60]} heading={208} steps={14} opacity={0.12} seed={4} delay={7.2} accent={null} />
+      </svg>
+      <div className="container relative z-10 mx-auto grid items-center gap-8 px-4 pb-8 pt-10 md:pt-14 lg:h-[calc(100svh-15.5rem)] lg:min-h-[460px] lg:max-h-[720px] lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:pb-14 lg:pt-8">
         <div>
           <motion.p
             initial={{ opacity: 0, y: 12 }}
@@ -63,10 +76,6 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* a chicken walks across the bottom of the hero */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-12 lg:block" aria-hidden>
-        <WalkingTrail steps={22} rtl={isArabic} opacity={0.28} className="h-full w-full" />
-      </div>
     </section>
   );
 };

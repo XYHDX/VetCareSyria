@@ -3,6 +3,7 @@
 import { motion } from 'motion/react';
 import { useLanguage } from '@/context/LanguageContext';
 import { CountUp, Reveal } from '@/components/motion/Motion';
+import { Trail } from '@/components/motion/Footprints';
 
 /** Species colour-coding from the guidelines: amber = poultry, teal = large animals. */
 const Species = () => {
@@ -17,7 +18,8 @@ const Species = () => {
       text: 'text-vcs-deep',
       sub: 'text-vcs-deep/75',
       photo: '/brand/photo/poultry-flock-closeup.webp',
-      panel: '/brand/pattern/panel-prints-amber.webp',
+      print: '#0C4A53',
+      accent: '#FFFFFF',
       title: isArabic ? 'الدواجن' : 'Poultry',
       body: isArabic
         ? 'لقاحات، مضادات كوكسيديا، فيتامينات وإلكتروليتات وإضافات علفية لدجاج اللحم والبياض والأمهات.'
@@ -30,7 +32,8 @@ const Species = () => {
       text: 'text-white',
       sub: 'text-white/75',
       photo: '/brand/photo/cattle-dairy-cow.webp',
-      panel: '/brand/pattern/panel-prints-teal.webp',
+      print: '#FFFFFF',
+      accent: '#E3A23B',
       title: isArabic ? 'المواشي' : 'Large animals',
       body: isArabic
         ? 'مضادات حيوية ومضادات طفيليات ومكمّلات للأبقار والأغنام والماعز، مع دعم فني ميداني.'
@@ -53,7 +56,6 @@ const Species = () => {
             <Reveal key={it.key} dir={i === 0 ? (isArabic ? 'left' : 'right') : isArabic ? 'right' : 'left'} delay={0.1 * i}>
               <motion.article whileHover="hover" className={`group grid h-full grid-rows-[260px_auto] ${it.bg}`}>
                 <div className="relative overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <motion.img
                     src={it.photo}
                     alt={it.title}
@@ -63,8 +65,18 @@ const Species = () => {
                     loading="eager"
                   />
                 </div>
-                <div className="grid grid-cols-[1fr_auto] items-end gap-6 p-8">
-                  <div>
+                <div className="relative overflow-hidden p-8 sm:pe-48">
+                  {/* a chicken walked across the card: free prints, no frame, kept clear of the text */}
+                  <svg
+                    viewBox="0 0 200 320"
+                    preserveAspectRatio="xMaxYMax meet"
+                    className="pointer-events-none absolute bottom-0 end-0 hidden h-full w-48 sm:block"
+                    style={isArabic ? { transform: 'scaleX(-1)' } : undefined}
+                    aria-hidden
+                  >
+                    <Trail from={[40, 360]} heading={22} steps={7} stride={52} gait={13} scale={0.66} color={it.print} accent={it.accent} opacity={0.42} stepTime={0.18} seed={i + 5} mode="inView" delay={0.4} />
+                  </svg>
+                  <div className="relative">
                     <div className={`font-display text-6xl font-bold ${it.text}`} dir="ltr" style={{ textAlign: isArabic ? 'right' : 'left' }}>
                       <CountUp to={it.pct} suffix="%" format={false} />
                     </div>
@@ -72,9 +84,6 @@ const Species = () => {
                     <h3 className={`mt-5 font-display text-2xl font-bold ${it.text}`}>{it.title}</h3>
                     <p className={`mt-2 max-w-md leading-relaxed ${it.sub}`}>{it.body}</p>
                   </div>
-                  {/* footprint trail panel — never under text */}
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={it.panel} alt="" aria-hidden className="hidden h-28 w-40 object-cover sm:block" />
                 </div>
               </motion.article>
             </Reveal>

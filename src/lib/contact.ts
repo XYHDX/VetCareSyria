@@ -11,6 +11,7 @@ export interface Contact {
   facebookUrl?: string;
   instagramUrl?: string;
   twitterUrl?: string;
+  whatsappUrl?: string;
   showContactForm: boolean;
   emailNotifications: boolean;
 }
@@ -29,6 +30,7 @@ export const defaultContactData: Contact = {
   facebookUrl: '',
   instagramUrl: '',
   twitterUrl: '',
+  whatsappUrl: '',
   showContactForm: true,
   emailNotifications: true
 };

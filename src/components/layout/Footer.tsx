@@ -24,10 +24,6 @@ const Footer = () => {
 
   return (
     <footer className="bg-prints-deep text-white" dir={isArabic ? 'rtl' : 'ltr'}>
-      {/* evenly spaced walking prints along the top edge */}
-      <div className="overflow-hidden border-b border-white/10 bg-vcs-deep">
-        <div className="band-prints-deep h-12 w-full" aria-hidden />
-      </div>
       <div className="container mx-auto px-4 py-10 md:py-12">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.2fr_1fr_0.7fr] md:gap-12">
           <div>

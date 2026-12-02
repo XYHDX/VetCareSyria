@@ -5,11 +5,11 @@ import { useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from 'motion/react';
 import type { Partner } from '@/data/partners';
 import { CountUp } from '@/components/motion/Motion';
-import { PRINT_D } from '@/components/motion/Footprints';
+import { Trail } from '@/components/motion/Footprints';
 
 /**
  * Partner card with motion: rises into place, tilts toward the cursor, counts its products,
- * drops product chips in one by one, and a chicken trail walks along the bottom on hover.
+ * drops product chips in one by one, and a chicken walks diagonally out of the corner on hover.
  */
 const PartnerCard = ({
   partner,
@@ -62,6 +62,10 @@ const PartnerCard = ({
           style={{ background: useTransform([glowX, glowY], ([x, y]) => `radial-gradient(360px circle at ${x} ${y}, rgba(18,111,124,0.08), transparent 60%)`) }}
         />
 
+        {/* hover: a chicken walks diagonally out of the bottom corner */}
+        <svg viewBox="0 0 160 160" className="pointer-events-none absolute bottom-0 end-0 h-32 w-32 rtl:-scale-x-100" aria-hidden>
+          <Trail from={[20, 190]} heading={40} steps={6} stride={34} gait={8} scale={0.32} color="#126F7C" opacity={0.35} stepTime={0.07} seed={index + 11} mode="hover" />
+        </svg>
         <div className="relative flex h-16 items-center justify-between gap-4" style={{ transform: 'translateZ(30px)' }}>
           {partner.logo ? (
             <motion.img
@@ -120,19 +124,6 @@ const PartnerCard = ({
           )}
         </div>
 
-        {/* hover: a chicken trail walks along the bottom edge */}
-        <svg viewBox="0 0 400 24" className="pointer-events-none absolute inset-x-0 bottom-0 h-5 w-full rtl:-scale-x-100" aria-hidden>
-          {Array.from({ length: 9 }).map((_, k) => (
-            <motion.path
-              key={k}
-              d={PRINT_D}
-              fill={k === 8 ? '#E3A23B' : '#126F7C'}
-              transform={`translate(${24 + k * 44},${12 + (k % 2 ? 4 : -4)}) rotate(${90 + (k % 2 ? 8 : -8)}) scale(0.22)`}
-              variants={{ hover: { opacity: k === 8 ? 1 : 0.5, transition: { delay: k * 0.06 } } }}
-              initial={{ opacity: 0 }}
-            />
-          ))}
-        </svg>
       </motion.article>
     </motion.div>
   );

@@ -6,6 +6,7 @@ import {
   motion,
   MotionConfig,
   useInView,
+  useMotionValue,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -161,4 +162,29 @@ export const ScrollProgress = () => {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 });
   return <motion.div style={{ scaleX }} className="fixed inset-x-0 top-0 z-[60] h-1 origin-left bg-vcs-amber" />;
+};
+
+/** Magnetic hover: the child leans toward the pointer and springs back when it leaves. */
+export const Magnetic = ({ children, strength = 0.35, className }: { children: ReactNode; strength?: number; className?: string }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const x = useSpring(mx, { stiffness: 260, damping: 18, mass: 0.4 });
+  const y = useSpring(my, { stiffness: 260, damping: 18, mass: 0.4 });
+  return (
+    <motion.div
+      ref={ref}
+      className={className}
+      style={{ x, y }}
+      onPointerMove={(e) => {
+        if (e.pointerType !== 'mouse' || !ref.current) return;
+        const r = ref.current.getBoundingClientRect();
+        mx.set((e.clientX - (r.left + r.width / 2)) * strength);
+        my.set((e.clientY - (r.top + r.height / 2)) * strength);
+      }}
+      onPointerLeave={() => { mx.set(0); my.set(0); }}
+    >
+      {children}
+    </motion.div>
+  );
 };

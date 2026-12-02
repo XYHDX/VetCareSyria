@@ -6,6 +6,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { defaultContactData, type Contact } from '@/lib/contact';
 import { motion } from 'motion/react';
 import { Reveal, Stagger, StaggerItem } from '@/components/motion/Motion';
+import SocialLinks from '@/components/home/SocialLinks';
 
 const Contact = () => {
   const { language } = useLanguage();
@@ -65,18 +66,6 @@ const Contact = () => {
       value: contact.linkedinUrl,
       href: contact.linkedinUrl
     },
-    contact.facebookUrl && {
-      icon: <Globe className="h-5 w-5 text-vcs-teal" />,
-      label: 'Facebook',
-      value: contact.facebookUrl,
-      href: contact.facebookUrl
-    },
-    contact.instagramUrl && {
-      icon: <Globe className="h-5 w-5 text-vcs-teal" />,
-      label: 'Instagram',
-      value: contact.instagramUrl,
-      href: contact.instagramUrl
-    }
   ].filter(Boolean) as {
     icon: React.ReactNode;
     label: string;
@@ -108,6 +97,7 @@ const Contact = () => {
               {contact.phone}
             </motion.a>
           )}
+          <SocialLinks contact={contact} isArabic={isArabic} className="mt-10" />
           <div className="relative mt-10 hidden aspect-[3/2] overflow-hidden lg:block">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/photo/poultry-feeder.webp" alt="" className="h-full w-full object-cover" loading="lazy" />
