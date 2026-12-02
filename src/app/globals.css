@@ -2,41 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ===== VETCARESYRIA brand tokens (Brand Guidelines 2026) =====
+   Vet Teal #126F7C · Deep Teal #0C4A53 · Feather Grey #DEDDDD · Field Cream #F4EFE6
+   Grain Amber #E3A23B · Charcoal #2B2F31 · Stone #8A8D8F
+   Brand rule: no rounded shapes — radius is 0 everywhere. */
+
 html {
   scroll-behavior: smooth;
 }
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-}
-
 @layer base {
   :root {
-    --radius: 0.5rem;
-    --background: 166 40% 96%;
-    --foreground: 180 15% 15%;
+    --radius: 0rem;
+    --background: 39 42% 93%;
+    --foreground: 200 7% 18%;
     --card: 0 0% 100%;
-    --card-foreground: 180 15% 15%;
+    --card-foreground: 200 7% 18%;
     --popover: 0 0% 100%;
-    --popover-foreground: 180 15% 15%;
-    --primary: 172 60% 32%;
-    --primary-foreground: 160 40% 96%;
-    --secondary: 168 40% 92%;
-    --secondary-foreground: 172 60% 32%;
-    --muted: 180 20% 90%;
-    --muted-foreground: 180 8% 35%;
-    --accent: 172 60% 32%;
-    --accent-foreground: 160 40% 96%;
-    --destructive: 0 76% 45%;
+    --popover-foreground: 200 7% 18%;
+    --primary: 188 75% 28%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 39 42% 93%;
+    --secondary-foreground: 187 75% 19%;
+    --muted: 38 30% 87%;
+    --muted-foreground: 200 2% 55%;
+    --accent: 37 75% 56%;
+    --accent-foreground: 187 75% 19%;
+    --destructive: 12 55% 49%;
     --destructive-foreground: 0 0% 100%;
-    --border: 168 30% 85%;
-    --input: 168 30% 85%;
-    --ring: 172 60% 32%;
-    --chart-1: 172 60% 32%;
-    --chart-2: 190 60% 35%;
-    --chart-3: 158 45% 30%;
-    --chart-4: 200 25% 70%;
-    --chart-5: 25 80% 55%;
+    --border: 38 25% 84%;
+    --input: 38 25% 84%;
+    --ring: 188 75% 28%;
+    --chart-1: 188 75% 28%;
+    --chart-2: 187 75% 19%;
+    --chart-3: 37 75% 56%;
+    --chart-4: 0 1% 87%;
+    --chart-5: 200 2% 55%;
   }
 }
 
@@ -45,6 +46,55 @@ body {
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-body;
+  }
+  /* Arabic uses Tajawal for every role */
+  html[dir='rtl'] body,
+  html[dir='rtl'] .font-display,
+  html[dir='rtl'] .font-body {
+    font-family: var(--font-arabic), system-ui, sans-serif;
+  }
+  ::selection {
+    background: #e3a23b;
+    color: #0c4a53;
+  }
+}
+
+@layer utilities {
+  /* Grain field backgrounds — the plain field only (never put text over the herd) */
+  .bg-grain-deep {
+    background-color: #0c4a53;
+    background-image: url('/brand/pattern/pattern-grain-deep-field.webp');
+    background-size: 600px 600px;
+  }
+  .bg-grain-teal {
+    background-color: #126f7c;
+    background-image: url('/brand/pattern/pattern-grain-teal-field.webp');
+    background-size: 600px 600px;
+  }
+  .bg-grain-cream {
+    background-color: #f4efe6;
+    background-image: url('/brand/pattern/pattern-grain-cream-field.webp');
+    background-size: 600px 600px;
+  }
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.28em];
+  }
+  html[dir='rtl'] .eyebrow {
+    @apply tracking-normal text-sm;
+  }
+}
+
+/* Respect users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

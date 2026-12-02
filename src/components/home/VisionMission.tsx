@@ -1,48 +1,68 @@
 'use client';
 
 import { useLanguage } from '@/context/LanguageContext';
+import { Reveal, Stagger, StaggerItem } from '@/components/motion/Motion';
 
 const VisionMission = () => {
   const { language } = useLanguage();
   const isArabic = language === 'ar';
 
-  const vision = isArabic
-    ? 'أن نكون الشركة الرائدة في مجال الأدوية البيطرية محلياً وإقليمياً.'
-    : 'To be the leading company in veterinary medicine locally and regionally.';
+  const blocks = [
+    {
+      k: isArabic ? 'الرؤية' : 'Vision',
+      t: isArabic
+        ? 'أن نكون شركة رائدة في الأدوية البيطرية والإضافات العلفية، معروفة محلياً وإقليمياً بحلولها المبتكرة والموثوقة.'
+        : 'To become a leading company in veterinary pharmaceuticals and feed additives, recognised locally and regionally for innovative and trusted solutions.'
+    },
+    {
+      k: isArabic ? 'الرسالة' : 'Mission',
+      t: isArabic
+        ? 'تقديم أدوية بيطرية وإضافات علفية عالية الجودة تلبي باستمرار الاحتياجات المتغيرة للسوق السوري.'
+        : 'To provide high-quality veterinary pharmaceuticals and feed additives that continuously meet the changing needs of the Syrian market.'
+    }
+  ];
 
-  const mission = isArabic
-    ? 'تقديم مستحضرات دوائية عالية الجودة تلبي باستمرار متطلبات السوق السوري.'
-    : 'To provide high-quality pharmaceuticals that continuously meet the requirements of the Syrian market.';
+  const values = isArabic
+    ? [
+      ['الانتماء', 'نساهم في تطوير قطاع الثروة الحيوانية، أحد أهم قطاعات الاقتصاد السوري.'],
+      ['الالتزام والشراكة', 'علاقات طويلة الأمد بين المربين السوريين وموردينا العالميين، مع خدمة فنية واحترام كامل لالتزاماتنا.'],
+      ['تطوير الكوادر', 'نستثمر في مهارات فريقنا لبناء كادر متمكّن يرفع أداء مؤسستنا.']
+    ]
+    : [
+      ['Patriotism', 'We contribute to developing Syria’s livestock sector — one of the most important sectors of the economy.'],
+      ['Commitment & Partnership', 'Long-lasting relationships between Syrian farmers and our international suppliers, backed by technical service.'],
+      ['People Development', 'We invest in our team’s skills to build an empowered staff that improves our performance.']
+    ];
 
   return (
-    <section
-      id="vision"
-      className="py-16"
-      dir={isArabic ? 'rtl' : 'ltr'}
-    >
+    <section id="vision" dir={isArabic ? 'rtl' : 'ltr'} className="bg-grain-deep py-20 text-white md:py-28">
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-2xl text-white p-8 shadow-lg shadow-emerald-900/20
-            bg-gradient-to-br from-[#064e3b] via-[#0f766e] to-[#14b8a6]">
-            <p className="text-sm uppercase tracking-[0.25em] text-emerald-50 mb-3">
-              {isArabic ? 'الرؤية' : 'Vision'}
-            </p>
-            <h3 className="text-2xl md:text-3xl font-display font-semibold mb-3">
-              {isArabic ? 'رؤيتنا' : 'Our vision'}
-            </h3>
-            <p className="text-base md:text-lg leading-relaxed text-emerald-50/90">{vision}</p>
-          </div>
-          <div className="rounded-2xl text-white p-8 shadow-lg shadow-emerald-900/20
-            bg-gradient-to-br from-[#064e3b] via-[#0f766e] to-[#14b8a6]">
-            <p className="text-sm uppercase tracking-[0.25em] text-emerald-50 mb-3">
-              {isArabic ? 'الرسالة' : 'Mission'}
-            </p>
-            <h3 className="text-2xl md:text-3xl font-display font-semibold mb-3">
-              {isArabic ? 'مهمتنا' : 'Our mission'}
-            </h3>
-            <p className="text-base md:text-lg leading-relaxed text-emerald-50/90">{mission}</p>
-          </div>
+        <div className="grid gap-px bg-white/15 md:grid-cols-2">
+          {blocks.map((b, i) => (
+            <Reveal key={b.k} delay={0.15 * i} className="bg-vcs-deep p-8 md:p-12">
+              <p className="eyebrow text-vcs-amber">{b.k}</p>
+              <p className="mt-5 font-display text-2xl font-bold leading-snug md:text-3xl">{b.t}</p>
+            </Reveal>
+          ))}
         </div>
+
+        <Reveal className="mt-20">
+          <p className="eyebrow text-vcs-mist">{isArabic ? 'قيمنا' : 'Our values'}</p>
+        </Reveal>
+        <Stagger className="mt-6 grid gap-10 md:grid-cols-3" gap={0.15}>
+          {values.map(([t, d], i) => (
+            <StaggerItem key={t} className="group">
+              <div className="font-display text-6xl font-bold text-vcs-amber transition-transform duration-500 group-hover:-translate-y-1">
+                {String(i + 1).padStart(2, '0')}
+              </div>
+              <div className="mt-4 h-px w-full bg-white/20">
+                <div className="h-px w-0 bg-vcs-amber transition-all duration-700 group-hover:w-full" />
+              </div>
+              <h3 className="mt-5 font-display text-xl font-bold">{t}</h3>
+              <p className="mt-3 leading-relaxed text-white/75">{d}</p>
+            </StaggerItem>
+          ))}
+        </Stagger>
       </div>
     </section>
   );

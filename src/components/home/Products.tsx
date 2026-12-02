@@ -3,148 +3,77 @@
 import Link from 'next/link';
 import { useLanguage } from '@/context/LanguageContext';
 import Image from 'next/image';
-import { useEffect, useMemo, useState } from 'react';
-import { partners as seedPartners } from '@/data/partners';
-import type { Product } from '@/lib/products';
-import type { Partner as PartnerModel } from '@/lib/partners';
+import { partners } from '@/data/partners';
+import { Reveal, Stagger, StaggerItem, VCheck } from '@/components/motion/Motion';
 
 const Products = () => {
   const { language } = useLanguage();
   const isArabic = language === 'ar';
-  const [remoteProducts, setRemoteProducts] = useState<Product[]>([]);
-  const [remotePartners, setRemotePartners] = useState<PartnerModel[]>([]);
-
-  useEffect(() => {
-    const load = async () => {
-      try {
-        const res = await fetch('/api/admin/products', { cache: 'no-store' });
-        if (!res.ok) throw new Error('Failed to fetch products');
-        const data: Product[] = await res.json();
-        setRemoteProducts(data);
-      } catch (e) {
-        console.warn('Using fallback partners', e);
-        setRemoteProducts([]);
-      }
-      try {
-        const res = await fetch('/api/admin/partners', { cache: 'no-store' });
-        if (!res.ok) throw new Error('Failed to fetch partners');
-        const data: PartnerModel[] = await res.json();
-        setRemotePartners(data);
-      } catch (e) {
-        console.warn('Using fallback partners list', e);
-        setRemotePartners([]);
-      }
-    };
-    load();
-  }, []);
-
-  const partners = useMemo(() => {
-    const partnersList = (remotePartners.length ? remotePartners : seedPartners).map((p) => ({
-      id: p.id,
-      name: p.name,
-      website: p.website,
-      logo: p.logo,
-      products: [...(p as any).products || []] // seed partners carry products
-    }));
-
-    const products = remoteProducts.length
-      ? remoteProducts
-      : seedPartners.flatMap((p) =>
-        p.products.map((prod) => ({
-          id: `${p.id}-${prod}`,
-          name: prod,
-          partner: p.name
-        }))
-      );
-
-    const grouped = partnersList.map((partner) => {
-      const partnerProducts = products
-        .filter((prod) => (prod.partner || '').toLowerCase() === partner.name.toLowerCase())
-        .map((prod) => prod.name);
-      return {
-        ...partner,
-        products: partnerProducts.length ? partnerProducts : partner.products
-      };
-    });
-
-    return grouped;
-  }, [remotePartners, remoteProducts]);
-
   return (
-    <section id="products" className="py-16 bg-white scroll-mt-28" dir={isArabic ? 'rtl' : 'ltr'}>
+    <section id="products" className="scroll-mt-28 bg-vcs-cream py-20 md:py-28" dir={isArabic ? 'rtl' : 'ltr'}>
       <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div className="max-w-3xl">
-            <p className="text-sm uppercase tracking-[0.2em] text-emerald-700">
-              {isArabic ? 'شركاؤنا' : 'Our partners'}
-            </p>
-            <h2 className="mt-2 text-3xl font-display font-semibold text-emerald-900">
-              {isArabic ? 'شركاؤنا ومنتجاتهم' : 'Partners and their products'}
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <Reveal className="max-w-2xl">
+            <p className="eyebrow text-vcs-teal">{isArabic ? 'شركاؤنا' : 'Our partners'}</p>
+            <h2 className="mt-4 font-display text-4xl font-bold leading-tight text-vcs-deep md:text-5xl">
+              {isArabic ? 'منتجات عالمية، متوفرة في سوريا' : 'World-class products, available in Syria'}
             </h2>
-            <p className="mt-4 text-gray-700 leading-relaxed">
+            <p className="mt-5 text-lg leading-relaxed text-vcs-charcoal/80">
               {isArabic
-                ? 'نقدم لمحة سريعة عن أبرز منتجات شركائنا. للمزيد من التفاصيل، استكشف صفحة شركائنا الكاملة.'
-                : 'See a quick preview of our partners’ flagship products. For full details, explore the partners page.'}
+                ? 'لمحة عن أبرز منتجات شركائنا الدوليين. للتفاصيل الكاملة، تصفّح صفحة الشركاء.'
+                : 'A preview of our international partners’ flagship products. Explore the partners page for the full range.'}
             </p>
-          </div>
-          <Link
-            href="/partners"
-            className="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-[#064e3b] via-[#0f766e] to-[#14b8a6] text-white px-5 py-2.5 font-semibold shadow-md shadow-emerald-900/20 transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-900/30"
-          >
-            {isArabic ? 'عرض جميع الشركاء' : 'View full partners'}
-          </Link>
+          </Reveal>
+          <Reveal delay={0.15}>
+            <Link href="/partners" className="group inline-flex items-center gap-3 bg-vcs-deep px-6 py-3.5 font-bold text-white transition-colors hover:bg-vcs-teal">
+              {isArabic ? 'كل الشركاء والمنتجات' : 'All partners & products'}
+              <span className="inline-block transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1">→</span>
+            </Link>
+          </Reveal>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <Stagger className="mt-12 grid grid-cols-1 gap-px bg-vcs-sand md:grid-cols-2 lg:grid-cols-3" gap={0.08}>
           {partners.map((partner) => {
-            const preview = partner.products.slice(0, 3);
+            const preview = partner.products.slice(0, 4);
             const extraCount = partner.products.length - preview.length;
             return (
-              <div
-                key={partner.id}
-                className="rounded-2xl border border-emerald-100 bg-emerald-50/50 p-5 shadow-sm shadow-emerald-900/5 hover:-translate-y-0.5 transition"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    {partner.logo && (
-                      <div className="relative h-10 w-10 rounded-md bg-white border border-emerald-100 overflow-hidden">
-                        <Image src={partner.logo} alt={partner.name} fill className="object-contain p-1" />
+              <StaggerItem key={partner.id} className="h-full">
+                <article className="group flex h-full flex-col bg-white p-7 transition-all duration-500 hover:z-10 hover:-translate-y-1 hover:shadow-[0_24px_50px_-20px_rgba(12,74,83,0.35)]">
+                  <div className="flex h-16 items-center justify-between gap-4">
+                    {partner.logo ? (
+                      <div className="relative h-14 w-36">
+                        <Image src={partner.logo} alt={partner.name} fill className="object-contain object-left rtl:object-right" />
                       </div>
+                    ) : (
+                      <h3 className="font-display text-xl font-bold text-vcs-deep">{partner.name}</h3>
                     )}
-                    <h3 className="text-lg font-display font-semibold text-emerald-900">{partner.name}</h3>
+                    <VCheck className="h-5 w-6 opacity-0 transition-opacity duration-500 group-hover:opacity-100" color="#E3A23B" />
                   </div>
-                  {partner.website && (
-                    <a
-                      href={partner.website}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center justify-center rounded-md bg-gradient-to-r from-[#064e3b] via-[#0f766e] to-[#14b8a6] text-white px-3 py-1.5 text-xs font-semibold shadow-sm shadow-emerald-900/15 transition hover:-translate-y-0.5 hover:shadow-md hover:shadow-emerald-900/25"
-                    >
-                      {isArabic ? 'الموقع' : 'Website'}
-                    </a>
-                  )}
-                </div>
-                <ul className="mt-3 space-y-2 text-gray-800 text-sm leading-relaxed">
-                  {preview.map((product) => (
-                    <li key={product} className="rounded-md bg-white/70 px-3 py-2 border border-emerald-100">
-                      {product}
-                    </li>
-                  ))}
-                </ul>
-                {extraCount > 0 && (
-                  <div className="mt-3 text-sm text-emerald-800 flex items-center justify-between">
-                    <span>
-                      {isArabic ? `${extraCount} منتج إضافي` : `${extraCount} more product${extraCount > 1 ? 's' : ''}`}
-                    </span>
-                    <Link href={`/partners#${partner.id}`} className="text-emerald-700 font-semibold hover:text-emerald-900">
-                      {isArabic ? 'عرض الكل' : 'See all'}
-                    </Link>
+                  <h3 className="mt-5 font-display text-lg font-bold text-vcs-deep">{partner.name}</h3>
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {preview.map((product) => (
+                      <li key={product} className="border border-vcs-sand bg-vcs-cream px-3 py-1.5 text-sm font-medium text-vcs-charcoal">
+                        {product}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-auto flex items-center justify-between pt-6 text-sm font-bold">
+                    {extraCount > 0 ? (
+                      <Link href={`/partners#${partner.id}`} className="text-vcs-teal hover:text-vcs-deep">
+                        {isArabic ? `+${extraCount} منتجات أخرى` : `+${extraCount} more products`}
+                      </Link>
+                    ) : <span />}
+                    {partner.website && (
+                      <a href={partner.website} target="_blank" rel="noreferrer" className="text-vcs-stone transition-colors hover:text-vcs-teal">
+                        {isArabic ? 'الموقع ↗' : 'Website ↗'}
+                      </a>
+                    )}
                   </div>
-                )}
-              </div>
+                </article>
+              </StaggerItem>
             );
           })}
-        </div>
+        </Stagger>
       </div>
     </section>
   );

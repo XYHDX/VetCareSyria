@@ -1,88 +1,59 @@
 'use client';
 
 import { useLanguage } from '@/context/LanguageContext';
+import { ParallaxImage, Reveal, Stagger, StaggerItem, VCheck } from '@/components/motion/Motion';
 
 const ProfessionalSummary = () => {
   const { language } = useLanguage();
   const isArabic = language === 'ar';
 
-  const profileSummary = isArabic
-    ? 'شركة VETCARESYRIA مملوكة ومؤسسة من قبل د. هيثم ضميرية والمهندس أنس نشواتي في دمشق، سوريا عام 2005. حققت VETCARESYRIA نجاحاً كبيراً في السوق السوري عبر استيراد وتوزيع أدوية ولقاحات بيطرية وإضافات علفية عالية الجودة من شركات دولية معروفة حول العالم.'
-    : 'VETCARESYRIA is owned and established by Dr. Haysam Demeriah & Eng. Anas Al Nachawati in Damascus, Syria in the year 2005. VETCARESYRIA has made great success in the Syrian market through importing and distributing high-quality veterinary medicines, veterinary vaccines, and feed additives from well-known international companies all over the world.';
-
   const points = isArabic
     ? [
-      'التوريد من شركاء دوليين موثوقين وباعتماد GMP.',
-      'دعم فني متوفر في معظم المدن السورية.',
-      'التزام كامل بلوائح الاستيراد البيطرية السورية.'
+      'منتجات مسجّلة ومعتمدة من مديرية الصحة الحيوانية.',
+      'شركاء دوليون موثوقون بمعايير GMP.',
+      'دعم فني ميداني في معظم المحافظات السورية.',
+      'منشأة بمساحة 1400 م² في المدينة الصناعية بعدرا.'
     ]
     : [
-      'Supply from trusted international partners with GMP certification.',
-      'Technical support available across major Syrian cities.',
-      'Full compliance with Syrian veterinary import regulations.'
+      'Every product registered and approved by the Directorate of Animal Health.',
+      'Trusted international partners with GMP-certified manufacturing.',
+      'Technical field support across most Syrian governorates.',
+      'A 1,400 m² facility in Adra Industrial City — offices and warehouse.'
     ];
-
-  const atGlance = isArabic
-    ? [
-      { label: 'التأسيس:', value: '2005' },
-      { label: 'القيادة:', value: 'د. هيثم ضميرية والمهندس أنس نشواتي' },
-      { label: 'الموقع:', value: 'دمشق، سوريا' },
-      { label: 'التركيز:', value: 'أدوية بيطرية، لقاحات، إضافات علفية' },
-      { label: 'الالتزام:', value: 'اعتماد GMP والالتزام باللوائح' }
-    ]
-    : [
-      { label: 'Founded:', value: '2005' },
-      { label: 'Leadership:', value: 'Dr. Haysam Demeriah & Eng. Anas Al Nachawati' },
-      { label: 'Location:', value: 'Damascus, Syria' },
-      { label: 'Focus:', value: 'Veterinary medicines, vaccines, feed additives' },
-      { label: 'Commitment:', value: 'GMP-certified and regulatory compliance' }
-    ];
-
-  const vision = isArabic
-    ? 'أن نكون الشركة الرائدة في مجال الأدوية البيطرية محلياً وإقليمياً.'
-    : 'To be the leading company in veterinary medicine locally and regionally.';
-
-  const mission = isArabic
-    ? 'تقديم مستحضرات دوائية عالية الجودة تلبي باستمرار متطلبات السوق السوري.'
-    : 'To provide high-quality pharmaceuticals that continuously meet the requirements of the Syrian market.';
 
   return (
-    <section id="about" className="py-16 bg-gradient-to-b from-white via-emerald-50/60 to-white scroll-mt-28">
-      <div className="container mx-auto px-4" dir={isArabic ? 'rtl' : 'ltr'}>
-        <div className="flex flex-col lg:flex-row gap-12 items-start">
-          <div className="flex-1 space-y-4">
-            <p className="text-sm uppercase tracking-[0.25em] text-emerald-700">
-              {isArabic ? 'من نحن' : 'Who we are'}
-            </p>
-            <h2 className="text-3xl md:text-4xl font-display font-semibold text-emerald-900 tracking-tight">
-              {isArabic ? 'عن السورية للرعاية البيطرية' : 'About VetcareSyria'}
-            </h2>
-            <p className="text-gray-700 leading-relaxed text-lg">{profileSummary}</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {points.map((item) => (
-                <div
-                  key={item}
-                  className="rounded-2xl bg-white border border-emerald-100/80 p-4 shadow-sm shadow-emerald-900/5 hover:-translate-y-0.5 transition"
-                >
-                  <p className="text-gray-800 leading-relaxed">{item}</p>
-                </div>
-              ))}
-            </div>
+    <section id="about" dir={isArabic ? 'rtl' : 'ltr'} className="scroll-mt-28 bg-vcs-cream py-20 md:py-28">
+      <div className="container mx-auto grid items-center gap-12 px-4 lg:grid-cols-2 lg:gap-20">
+        <Reveal dir={isArabic ? 'left' : 'right'} className="relative">
+          <ParallaxImage src="/brand/photo/farmer-feeding-cow.webp" alt={isArabic ? 'مربية تطعم بقرة في حظيرة' : 'Farmer feeding a dairy cow in a barn'} className="aspect-[4/5] w-full" />
+          <div className="absolute bottom-0 start-0 bg-vcs-deep px-6 py-5 text-white">
+            <div className="font-display text-4xl font-bold">20+</div>
+            <div className="text-sm text-vcs-mist">{isArabic ? 'عاماً في خدمة المربين' : 'years serving Syrian farmers'}</div>
           </div>
+          <div className="absolute -end-3 -top-3 h-24 w-24 bg-vcs-amber md:-end-5 md:-top-5" aria-hidden />
+        </Reveal>
 
-          <div className="w-full lg:w-80 bg-white/90 backdrop-blur border border-emerald-100 rounded-2xl p-6 shadow-sm shadow-emerald-900/5">
-            <h3 className="text-xl font-display font-semibold text-emerald-900 mb-4">
-              {isArabic ? 'نظرة سريعة' : 'At a glance'}
-            </h3>
-            <ul className="space-y-3 text-gray-800">
-              {atGlance.map((item) => (
-                <li key={item.label}>
-                  <span className="font-semibold text-emerald-900">{item.label} </span>
-                  {item.value}
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div>
+          <Reveal>
+            <p className="eyebrow text-vcs-teal">{isArabic ? 'من نحن' : 'Who we are'}</p>
+            <h2 className="mt-4 font-display text-4xl font-bold leading-tight text-vcs-deep md:text-5xl">
+              {isArabic ? 'شريك المربين السوريين منذ 2005' : 'Partner to Syrian farmers since 2005'}
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-vcs-charcoal/85">
+              {isArabic
+                ? 'أسس الدكتور هيثم ضميرية والمهندس أنس نشواتي السورية للرعاية البيطرية في دمشق عام 2005. نستورد ونوزّع أدوية بيطرية ولقاحات وإضافات علفية عالية الجودة من شركات عالمية معروفة، ونلتزم التزاماً كاملاً بأنظمة الاستيراد البيطرية في سوريا.'
+                : 'Founded in Damascus in 2005 by Dr. Haysam Demeriah and Eng. Anas Al-Nachawati, VETCARESYRIA imports and distributes high-quality veterinary medicines, vaccines and feed additives from well-known international manufacturers — in full compliance with Syrian veterinary import regulations.'}
+            </p>
+          </Reveal>
+
+          <Stagger className="mt-8 space-y-4" gap={0.12}>
+            {points.map((p, i) => (
+              <StaggerItem key={p} className="flex items-start gap-4 border-b border-vcs-sand pb-4">
+                <VCheck className="mt-1 h-5 w-6 shrink-0" delay={0.15 * i + 0.2} />
+                <span className="text-[17px] font-medium text-vcs-charcoal">{p}</span>
+              </StaggerItem>
+            ))}
+          </Stagger>
         </div>
       </div>
     </section>

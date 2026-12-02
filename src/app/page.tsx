@@ -2,26 +2,35 @@
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Hero from '@/components/home/Hero';
+import PartnerMarquee from '@/components/home/PartnerMarquee';
 import ProfessionalSummary from '@/components/home/ProfessionalSummary';
+import Species from '@/components/home/Species';
+import VisionMission from '@/components/home/VisionMission';
+import PhotoBand from '@/components/home/PhotoBand';
 import Products from '@/components/home/Products';
 import Contact from '@/components/home/Contact';
-import VisionMission from '@/components/home/VisionMission';
 import { LanguageProvider } from '@/context/LanguageContext';
+import { MotionRoot } from '@/components/motion/Motion';
 
 export default function Home() {
   return (
     <LanguageProvider>
-      <div className="min-h-screen flex flex-col">
-        <Header />
-        <main className="flex-grow">
-          <Hero />
-          <ProfessionalSummary />
-          <VisionMission />
-          <Products />
-          <Contact />
-        </main>
-        <Footer />
-      </div>
+      <MotionRoot>
+        <div className="flex min-h-screen flex-col">
+          <Header />
+          <main className="flex-grow">
+            <Hero />
+            <PartnerMarquee />
+            <ProfessionalSummary />
+            <Species />
+            <VisionMission />
+            <PhotoBand />
+            <Products />
+            <Contact />
+          </main>
+          <Footer />
+        </div>
+      </MotionRoot>
     </LanguageProvider>
   );
 }
