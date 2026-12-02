@@ -14,7 +14,7 @@ const PartnersContent = () => {
     <div className="flex min-h-screen flex-col bg-vcs-cream" dir={isArabic ? 'rtl' : 'ltr'}>
       <Header />
       <main className="flex-1">
-        <section className="bg-grain-deep text-white">
+        <section className="bg-prints-deep text-white">
           <div className="container mx-auto flex flex-col gap-6 px-4 py-16 md:flex-row md:items-end md:justify-between md:py-20">
             <Reveal className="max-w-3xl">
               <p className="eyebrow text-vcs-amber">{isArabic ? 'شركاؤنا' : 'Our partners'}</p>

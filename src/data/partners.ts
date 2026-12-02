@@ -32,6 +32,7 @@ const allPartners: Partner[] = [
     id: 'msd-animal-health',
     name: 'MSD Animal Health',
     website: 'https://www.msd-animal-health-me.com/',
+    logo: '/images/partners/msd.png',
     products: [
       'Cobactan LC',
       'Cobactan 2.5%',

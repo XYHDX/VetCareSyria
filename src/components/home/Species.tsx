@@ -17,7 +17,7 @@ const Species = () => {
       text: 'text-vcs-deep',
       sub: 'text-vcs-deep/75',
       photo: '/brand/photo/poultry-flock-closeup.webp',
-      panel: '/brand/pattern/panel-grain-amber.webp',
+      panel: '/brand/pattern/panel-prints-amber.webp',
       title: isArabic ? 'الدواجن' : 'Poultry',
       body: isArabic
         ? 'لقاحات، مضادات كوكسيديا، فيتامينات وإلكتروليتات وإضافات علفية لدجاج اللحم والبياض والأمهات.'
@@ -30,7 +30,7 @@ const Species = () => {
       text: 'text-white',
       sub: 'text-white/75',
       photo: '/brand/photo/cattle-dairy-cow.webp',
-      panel: '/brand/pattern/panel-grain-teal.webp',
+      panel: '/brand/pattern/panel-prints-teal.webp',
       title: isArabic ? 'المواشي' : 'Large animals',
       body: isArabic
         ? 'مضادات حيوية ومضادات طفيليات ومكمّلات للأبقار والأغنام والماعز، مع دعم فني ميداني.'
@@ -72,7 +72,7 @@ const Species = () => {
                     <h3 className={`mt-5 font-display text-2xl font-bold ${it.text}`}>{it.title}</h3>
                     <p className={`mt-2 max-w-md leading-relaxed ${it.sub}`}>{it.body}</p>
                   </div>
-                  {/* one complete herd panel — never cropped, never under text */}
+                  {/* footprint trail panel — never under text */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={it.panel} alt="" aria-hidden className="hidden h-28 w-40 object-cover sm:block" />
                 </div>

@@ -35,7 +35,7 @@ const VisionMission = () => {
     ];
 
   return (
-    <section id="vision" dir={isArabic ? 'rtl' : 'ltr'} className="bg-grain-deep py-20 text-white md:py-28">
+    <section id="vision" dir={isArabic ? 'rtl' : 'ltr'} className="bg-prints-deep py-20 text-white md:py-28">
       <div className="container mx-auto px-4">
         <div className="grid gap-px bg-white/15 md:grid-cols-2">
           {blocks.map((b, i) => (

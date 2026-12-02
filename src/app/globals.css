@@ -4,7 +4,7 @@
 
 /* ===== VETCARESYRIA brand tokens (Brand Guidelines 2026) =====
    Vet Teal #126F7C · Deep Teal #0C4A53 · Feather Grey #DEDDDD · Field Cream #F4EFE6
-   Grain Amber #E3A23B · Charcoal #2B2F31 · Stone #8A8D8F
+   Poultry Amber #E3A23B · Charcoal #2B2F31 · Stone #8A8D8F
    Brand rule: no rounded shapes — radius is 0 everywhere. */
 
 html {
@@ -67,21 +67,35 @@ body {
 }
 
 @layer utilities {
-  /* Grain field backgrounds — the plain field only (never put text over the herd) */
-  .bg-grain-deep {
+  /* Chicken-footprint grid — the main brand pattern (quiet, safe under text) */
+  .bg-prints-deep {
     background-color: #0c4a53;
-    background-image: url('/brand/pattern/pattern-grain-deep-field.webp');
-    background-size: 600px 600px;
+    background-image: url('/brand/pattern/footprint-grid-deep.svg');
+    background-size: 64px 64px;
   }
-  .bg-grain-teal {
+  .bg-prints-teal {
     background-color: #126f7c;
-    background-image: url('/brand/pattern/pattern-grain-teal-field.webp');
-    background-size: 600px 600px;
+    background-image: url('/brand/pattern/footprint-grid-teal.svg');
+    background-size: 64px 64px;
   }
-  .bg-grain-cream {
+  .bg-prints-cream {
     background-color: #f4efe6;
-    background-image: url('/brand/pattern/pattern-grain-cream-field.webp');
-    background-size: 600px 600px;
+    background-image: url('/brand/pattern/footprint-grid-cream.svg');
+    background-size: 64px 64px;
+  }
+  /* walking band: one left + one right print per tile, so spacing is perfectly even */
+  .band-prints-deep {
+    background-image: url('/brand/pattern/footprint-band-deep.svg');
+    background-size: 120px 48px;
+    background-repeat: repeat-x;
+    animation: prints-walk 9s linear infinite;
+  }
+  @keyframes prints-walk {
+    from { background-position: 0 0; }
+    to { background-position: 120px 0; }
+  }
+  html[dir='rtl'] .band-prints-deep {
+    transform: scaleX(-1);
   }
   .eyebrow {
     @apply text-xs font-bold uppercase tracking-[0.28em];

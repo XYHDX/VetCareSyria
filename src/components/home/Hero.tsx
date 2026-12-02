@@ -5,6 +5,7 @@ import { motion } from 'motion/react';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import HeroVisual from '@/components/home/HeroVisual';
+import { WalkingTrail } from '@/components/motion/Footprints';
 import { WordRise } from '@/components/motion/Motion';
 
 const Hero = () => {
@@ -13,8 +14,8 @@ const Hero = () => {
   const Arrow = isArabic ? ArrowLeft : ArrowRight;
 
   return (
-    <section id="home" dir={isArabic ? 'rtl' : 'ltr'} className="relative overflow-hidden bg-vcs-deep scroll-mt-28 text-white">
-      <div className="container relative mx-auto grid items-center gap-8 px-4 pb-8 pt-10 md:pt-14 lg:h-[calc(100svh-14.5rem)] lg:min-h-[460px] lg:max-h-[720px] lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:py-8">
+    <section id="home" dir={isArabic ? 'rtl' : 'ltr'} className="relative overflow-hidden bg-prints-deep scroll-mt-28 text-white">
+      <div className="container relative mx-auto grid items-center gap-8 px-4 pb-8 pt-10 md:pt-14 lg:h-[calc(100svh-15.5rem)] lg:min-h-[460px] lg:max-h-[720px] lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:pb-14 lg:pt-8">
         <div>
           <motion.p
             initial={{ opacity: 0, y: 12 }}
@@ -62,6 +63,10 @@ const Hero = () => {
         </div>
       </div>
 
+      {/* a chicken walks across the bottom of the hero */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-12 lg:block" aria-hidden>
+        <WalkingTrail steps={22} rtl={isArabic} opacity={0.28} className="h-full w-full" />
+      </div>
     </section>
   );
 };

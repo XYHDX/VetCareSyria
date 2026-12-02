@@ -37,9 +37,9 @@ const Header = () => {
           <Link href={href(language, '#home')} onClick={() => setOpen(false)} className="shrink-0" aria-label="VETCARESYRIA home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/brand/logo/logo_horizontal_fullcolor.svg"
+              src="/brand/logo/logo_vertical_fullcolor.svg"
               alt="VETCARESYRIA — السورية للرعاية البيطرية"
-              className={`w-auto transition-all duration-500 ${scrolled ? 'h-10' : 'h-12 md:h-14'}`}
+              className={`w-auto transition-all duration-500 ${scrolled ? 'h-12' : 'h-16 md:h-[4.5rem]'}`}
             />
           </Link>
 
