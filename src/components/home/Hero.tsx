@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { motion } from 'motion/react';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
-import GrainHerd from '@/components/motion/GrainHerd';
+import HeroVisual from '@/components/home/HeroVisual';
 import { CountUp, WordRise } from '@/components/motion/Motion';
 
 const Hero = () => {
@@ -19,7 +19,7 @@ const Hero = () => {
   ];
 
   return (
-    <section id="home" dir={isArabic ? 'rtl' : 'ltr'} className="relative overflow-hidden bg-grain-deep animate-grain-drift scroll-mt-28 text-white">
+    <section id="home" dir={isArabic ? 'rtl' : 'ltr'} className="relative overflow-hidden bg-vcs-deep scroll-mt-28 text-white">
       <div className="container relative mx-auto grid items-center gap-10 px-4 pb-10 pt-14 md:pt-20 lg:grid-cols-[1.05fr_1fr]">
         <div>
           <motion.p
@@ -63,16 +63,9 @@ const Hero = () => {
           </motion.div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6 }}
-          className="relative mx-auto w-full max-w-[620px]"
-        >
-          <motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 3 }}>
-            <GrainHerd className="h-auto w-full" />
-          </motion.div>
-        </motion.div>
+        <div className="pb-10 lg:pb-14">
+          <HeroVisual isArabic={isArabic} />
+        </div>
       </div>
 
       <div className="relative border-t border-white/15">

@@ -11,6 +11,12 @@ html {
   scroll-behavior: smooth;
 }
 
+/* side-entrance animations must never create a horizontal scrollbar */
+html,
+body {
+  overflow-x: clip;
+}
+
 @layer base {
   :root {
     --radius: 0rem;
