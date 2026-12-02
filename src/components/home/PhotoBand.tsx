@@ -9,7 +9,7 @@ const PHOTOS = [
   ['poultry-chicks', 'Chicks with a hen', 'صيصان مع دجاجة'],
   ['poultry-coop', 'Hens in a poultry house', 'دجاج في المدجنة'],
   ['poultry-feeder', 'Rooster and hen at a feeder', 'ديك ودجاجة عند المعلف'],
-  ['poultry-biosecurity-team', 'Veterinary team handling poultry', 'فريق بيطري يفحص الدواجن'],
+  ['poultry-hen', 'Healthy hen', 'دجاجة سليمة'],
   ['poultry-eggs-tray', 'Fresh eggs', 'بيض طازج'],
   ['cattle-dairy-cow', 'Dairy cows', 'أبقار حلوب'],
   ['poultry-flock-wall', 'Flock of hens', 'قطيع دجاج']
@@ -29,7 +29,7 @@ const PhotoBand = () => {
       {[...items, ...items].map(([f, en, ar], i) => (
         <div key={`${f}-${i}`} className={`relative shrink-0 overflow-hidden ${tall ? 'h-64 w-80 md:h-80 md:w-[26rem]' : 'h-48 w-64 md:h-60 md:w-80'}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/brand/photo/${f}.webp`} alt={isArabic ? ar : en} className="h-full w-full object-cover transition-transform duration-700 hover:scale-105" loading="lazy" />
+          <img src={`/brand/photo/${f}.webp`} alt={isArabic ? ar : en} className="h-full w-full object-cover transition-transform duration-700 hover:scale-105" loading="eager" decoding="async" />
         </div>
       ))}
     </motion.div>

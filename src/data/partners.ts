@@ -6,7 +6,7 @@ export type Partner = {
   products: string[];
 };
 
-export const partners: Partner[] = [
+const allPartners: Partner[] = [
   {
     id: 'zenex',
     name: 'Zenex',
@@ -70,3 +70,6 @@ export const partners: Partner[] = [
     products: ['Vemozyme P', 'Vemozyme R', 'Vemozyme 50F', 'Vemozyme 50', 'Vemozyme F5000 NTP']
   }
 ];
+
+/** Sorted by number of products, most first (ties keep their original order). */
+export const partners: Partner[] = [...allPartners].sort((a, b) => b.products.length - a.products.length);

@@ -60,7 +60,7 @@ const Species = () => {
                     variants={{ hover: { scale: 1.08 } }}
                     transition={{ duration: 0.8 }}
                     className="absolute inset-0 h-full w-full object-cover"
-                    loading="lazy"
+                    loading="eager"
                   />
                 </div>
                 <div className="grid grid-cols-[1fr_auto] items-end gap-6 p-8">

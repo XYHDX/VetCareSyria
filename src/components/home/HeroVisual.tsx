@@ -2,20 +2,19 @@
 
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { VCheck } from '@/components/motion/Motion';
 
 type Slide = { src: string; en: string; ar: string; tag: string; tagText: string };
 
 const SLIDES: Slide[] = [
   { src: '/brand/photo/poultry-hen.webp', en: 'Layers & broilers', ar: 'البياض واللاحم', tag: 'bg-vcs-amber', tagText: 'text-vcs-deep' },
-  { src: '/brand/photo/poultry-biosecurity-team.webp', en: 'Vaccination & biosecurity', ar: 'التحصين والأمن الحيوي', tag: 'bg-vcs-amber', tagText: 'text-vcs-deep' },
-  { src: '/brand/photo/poultry-chick-in-hands.webp', en: 'Hatcheries & chicks', ar: 'المفاقس والصيصان', tag: 'bg-vcs-amber', tagText: 'text-vcs-deep' },
-  { src: '/brand/photo/poultry-flock-wall.webp', en: 'Flock health', ar: 'صحة القطيع', tag: 'bg-vcs-amber', tagText: 'text-vcs-deep' },
+  { src: '/brand/photo/poultry-chicks.webp', en: 'Hatcheries & chicks', ar: 'المفاقس والصيصان', tag: 'bg-vcs-amber', tagText: 'text-vcs-deep' },
+  { src: '/brand/photo/poultry-flock-closeup.webp', en: 'Flock health', ar: 'صحة القطيع', tag: 'bg-vcs-amber', tagText: 'text-vcs-deep' },
+  { src: '/brand/photo/poultry-coop.webp', en: 'Poultry houses', ar: 'المداجن', tag: 'bg-vcs-amber', tagText: 'text-vcs-deep' },
   { src: '/brand/photo/poultry-eggs-tray.webp', en: 'Egg production', ar: 'إنتاج البيض', tag: 'bg-vcs-amber', tagText: 'text-vcs-deep' }
 ];
 const DURATION = 5500;
 
-/** Hero visual: field photography that slowly zooms and crossfades by species, with a credential card. */
+/** Hero visual: poultry photography that slowly zooms and crossfades, with a species tag and progress segments. */
 const HeroVisual = ({ isArabic }: { isArabic: boolean }) => {
   const [i, setI] = useState(0);
   const reduce = useReducedMotion();
@@ -83,31 +82,13 @@ const HeroVisual = ({ isArabic }: { isArabic: boolean }) => {
         </div>
       </motion.div>
 
-      {/* credential card */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 1.1, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute bottom-10 start-[-1.5rem] hidden max-w-[280px] bg-white p-4 text-vcs-deep shadow-[0_30px_60px_-25px_rgba(0,0,0,0.5)] sm:block lg:start-[-3rem]"
-      >
-        <div className="flex items-start gap-3">
-          <VCheck className="mt-1 h-5 w-6 shrink-0" delay={1.5} />
-          <p className="text-[15px] font-semibold leading-snug">
-            {isArabic
-              ? 'جميع منتجاتنا مسجّلة ومعتمدة من مديرية الصحة الحيوانية'
-              : 'Every product registered and approved by the Directorate of Animal Health'}
-          </p>
-        </div>
-      </motion.div>
-
-      {/* amber corner accent */}
-      <motion.div
-        initial={{ scale: 0 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 0.6, delay: 0.9 }}
-        className="absolute -end-4 -top-4 h-20 w-20 origin-center bg-vcs-amber md:-end-6 md:-top-6"
-        aria-hidden
-      />
+      {/* preload every slide so the crossfade never waits on the network */}
+      <div className="hidden" aria-hidden>
+        {SLIDES.map((sl) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img key={sl.src} src={sl.src} alt="" loading="eager" />
+        ))}
+      </div>
     </div>
   );
 };

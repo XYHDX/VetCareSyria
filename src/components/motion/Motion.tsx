@@ -125,7 +125,7 @@ export const ParallaxImage = ({ src, alt, className, strength = 60 }: { src: str
   return (
     <div ref={ref} className={`relative overflow-hidden ${className ?? ''}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <motion.img src={src} alt={alt} style={{ y, scale }} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+      <motion.img src={src} alt={alt} style={{ y, scale }} className="absolute inset-0 h-full w-full object-cover" loading="eager" decoding="async" />
     </div>
   );
 };

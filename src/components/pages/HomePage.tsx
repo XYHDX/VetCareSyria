@@ -5,6 +5,7 @@ import Hero from '@/components/home/Hero';
 import PartnerMarquee from '@/components/home/PartnerMarquee';
 import ProfessionalSummary from '@/components/home/ProfessionalSummary';
 import Species from '@/components/home/Species';
+import StatsBand from '@/components/home/StatsBand';
 import VisionMission from '@/components/home/VisionMission';
 import PhotoBand from '@/components/home/PhotoBand';
 import Products from '@/components/home/Products';
@@ -24,6 +25,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
             <Hero />
             <PartnerMarquee />
             <ProfessionalSummary />
+            <StatsBand />
             <Species />
             <VisionMission />
             <PhotoBand />

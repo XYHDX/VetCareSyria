@@ -5,22 +5,16 @@ import { motion } from 'motion/react';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import HeroVisual from '@/components/home/HeroVisual';
-import { CountUp, WordRise } from '@/components/motion/Motion';
+import { WordRise } from '@/components/motion/Motion';
 
 const Hero = () => {
   const { language } = useLanguage();
   const isArabic = language === 'ar';
   const Arrow = isArabic ? ArrowLeft : ArrowRight;
-  const stats = [
-    { to: 2005, format: false, suffix: '', en: 'Founded in Damascus', ar: 'التأسيس في دمشق', still: true },
-    { to: 85, format: false, suffix: '%', en: 'Of sales in poultry', ar: 'من مبيعاتنا للدواجن' },
-    { to: 7, format: false, suffix: '', en: 'International partners', ar: 'شركاء دوليون' },
-    { to: 1400, format: true, suffix: ' m²', en: 'Offices & warehouse', ar: 'مكاتب ومستودعات' }
-  ];
 
   return (
     <section id="home" dir={isArabic ? 'rtl' : 'ltr'} className="relative overflow-hidden bg-vcs-deep scroll-mt-28 text-white">
-      <div className="container relative mx-auto grid items-center gap-8 px-4 pb-8 pt-10 md:pt-14 lg:h-[calc(100svh-20.5rem)] lg:min-h-[440px] lg:max-h-[680px] lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:py-8">
+      <div className="container relative mx-auto grid items-center gap-8 px-4 pb-8 pt-10 md:pt-14 lg:h-[calc(100svh-14.5rem)] lg:min-h-[460px] lg:max-h-[720px] lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:py-8">
         <div>
           <motion.p
             initial={{ opacity: 0, y: 12 }}
@@ -68,25 +62,6 @@ const Hero = () => {
         </div>
       </div>
 
-      <div className="relative border-t border-white/15">
-        <div className="container mx-auto grid grid-cols-2 px-4 md:grid-cols-4">
-          {stats.map((s, i) => (
-            <motion.div
-              key={s.en}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 * i + 0.4 }}
-              className={`py-4 md:py-5 ${i > 0 ? 'md:border-s md:border-white/15 md:ps-8' : ''} ${i % 2 === 1 ? 'border-s border-white/15 ps-6 md:ps-8' : ''}`}
-            >
-              <div className="whitespace-nowrap font-display text-3xl font-bold text-white md:text-4xl" dir="ltr" style={{ textAlign: isArabic ? 'right' : 'left' }}>
-                {'still' in s ? s.to : <CountUp to={s.to} suffix={s.suffix} format={s.format} />}
-              </div>
-              <div className="mt-1 text-sm font-semibold text-vcs-mist">{isArabic ? s.ar : s.en}</div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
     </section>
   );
 };
