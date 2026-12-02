@@ -81,7 +81,7 @@ export const WordRise = ({ text, className, delay = 0 }: { text: string; classNa
       aria-label={text}
     >
       {words.map((w, i) => (
-        <span key={`${w}-${i}`} className="inline-block overflow-hidden align-bottom pb-[0.08em]" aria-hidden>
+        <span key={`${w}-${i}`} className="-my-[0.12em] inline-block overflow-hidden py-[0.12em] align-bottom rtl:-my-[0.25em] rtl:py-[0.25em]" aria-hidden>
           <motion.span
             className="inline-block"
             variants={{ hidden: { y: '110%' }, show: { y: '0%', transition: { duration: 0.9, ease: EASE } } }}

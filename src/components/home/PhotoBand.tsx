@@ -6,12 +6,13 @@ import { useLanguage } from '@/context/LanguageContext';
 
 const PHOTOS = [
   ['poultry-flock', 'Hens around a feeder', 'دجاج حول معلف'],
-  ['cattle-barn-feeding', 'Cattle feeding in a barn', 'أبقار تتغذى في حظيرة'],
-  ['horse-portrait', 'Horse portrait', 'حصان'],
-  ['sheep-flock', 'Flock of sheep', 'قطيع أغنام'],
+  ['poultry-chicks', 'Chicks with a hen', 'صيصان مع دجاجة'],
+  ['poultry-coop', 'Hens in a poultry house', 'دجاج في المدجنة'],
   ['poultry-feeder', 'Rooster and hen at a feeder', 'ديك ودجاجة عند المعلف'],
-  ['cattle-sunset', 'Cows at sunset', 'أبقار عند الغروب'],
-  ['cattle-barn', 'Dairy barn', 'حظيرة أبقار']
+  ['poultry-biosecurity-team', 'Veterinary team handling poultry', 'فريق بيطري يفحص الدواجن'],
+  ['poultry-eggs-tray', 'Fresh eggs', 'بيض طازج'],
+  ['cattle-dairy-cow', 'Dairy cows', 'أبقار حلوب'],
+  ['poultry-flock-wall', 'Flock of hens', 'قطيع دجاج']
 ];
 
 /** A strip of field photography that slides sideways as you scroll. */

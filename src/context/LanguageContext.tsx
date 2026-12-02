@@ -1,50 +1,39 @@
 'use client';
 
-import { createContext, useContext, useEffect, useMemo, useState, ReactNode } from 'react';
-
-type Language = 'en' | 'ar';
+import { createContext, useContext, useMemo, ReactNode } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { switchPath, type Lang } from '@/lib/i18n';
 
 interface LanguageContextValue {
-  language: Language;
-  setLanguage: (lang: Language) => void;
+  language: Lang;
+  setLanguage: (lang: Lang) => void;
   toggleLanguage: () => void;
 }
 
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
-export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-  const [language, setLanguage] = useState<Language>('en');
+/**
+ * The language comes from the URL (English at "/", Arabic at "/ar") so both versions
+ * are real, indexable pages. Switching language navigates to the other URL.
+ */
+export const LanguageProvider = ({ lang, children }: { lang: Lang; children: ReactNode }) => {
+  const router = useRouter();
+  const pathname = usePathname() || '/';
 
-  useEffect(() => {
-    const stored = typeof window !== 'undefined' ? localStorage.getItem('vetcare_language') : null;
-    if (stored === 'ar' || stored === 'en') {
-      setLanguage(stored);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    localStorage.setItem('vetcare_language', language);
-    document.documentElement.lang = language === 'ar' ? 'ar' : 'en';
-    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
-  }, [language]);
-
-  const value = useMemo(
-    () => ({
-      language,
-      setLanguage,
-      toggleLanguage: () => setLanguage((prev) => (prev === 'en' ? 'ar' : 'en')),
-    }),
-    [language]
-  );
+  const value = useMemo(() => {
+    const go = (to: Lang) => {
+      if (to === lang) return;
+      const hash = typeof window !== 'undefined' ? window.location.hash : '';
+      router.push(switchPath(pathname, to) + hash);
+    };
+    return { language: lang, setLanguage: go, toggleLanguage: () => go(lang === 'en' ? 'ar' : 'en') };
+  }, [lang, pathname, router]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 };
 
 export const useLanguage = () => {
   const ctx = useContext(LanguageContext);
-  if (!ctx) {
-    throw new Error('useLanguage must be used within a LanguageProvider');
-  }
+  if (!ctx) throw new Error('useLanguage must be used within a LanguageProvider');
   return ctx;
 };

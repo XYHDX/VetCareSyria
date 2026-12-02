@@ -12,9 +12,11 @@ import Contact from '@/components/home/Contact';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { MotionRoot } from '@/components/motion/Motion';
 
-export default function Home() {
+import type { Lang } from '@/lib/i18n';
+
+export default function HomePage({ lang }: { lang: Lang }) {
   return (
-    <LanguageProvider>
+    <LanguageProvider lang={lang}>
       <MotionRoot>
         <div className="flex min-h-screen flex-col">
           <Header />

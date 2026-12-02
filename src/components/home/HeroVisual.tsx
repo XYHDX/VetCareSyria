@@ -7,10 +7,11 @@ import { VCheck } from '@/components/motion/Motion';
 type Slide = { src: string; en: string; ar: string; tag: string; tagText: string };
 
 const SLIDES: Slide[] = [
-  { src: '/brand/photo/poultry-hen.webp', en: 'Poultry', ar: 'الدواجن', tag: 'bg-vcs-amber', tagText: 'text-vcs-deep' },
-  { src: '/brand/photo/cattle-dairy-cow.webp', en: 'Dairy & cattle', ar: 'الأبقار', tag: 'bg-vcs-teal', tagText: 'text-white' },
-  { src: '/brand/photo/horse-portrait.webp', en: 'Equine', ar: 'الخيول', tag: 'bg-vcs-teal', tagText: 'text-white' },
-  { src: '/brand/photo/sheep-flock.webp', en: 'Sheep & goats', ar: 'الأغنام والماعز', tag: 'bg-vcs-teal', tagText: 'text-white' }
+  { src: '/brand/photo/poultry-hen.webp', en: 'Layers & broilers', ar: 'البياض واللاحم', tag: 'bg-vcs-amber', tagText: 'text-vcs-deep' },
+  { src: '/brand/photo/poultry-biosecurity-team.webp', en: 'Vaccination & biosecurity', ar: 'التحصين والأمن الحيوي', tag: 'bg-vcs-amber', tagText: 'text-vcs-deep' },
+  { src: '/brand/photo/poultry-chick-in-hands.webp', en: 'Hatcheries & chicks', ar: 'المفاقس والصيصان', tag: 'bg-vcs-amber', tagText: 'text-vcs-deep' },
+  { src: '/brand/photo/poultry-flock-wall.webp', en: 'Flock health', ar: 'صحة القطيع', tag: 'bg-vcs-amber', tagText: 'text-vcs-deep' },
+  { src: '/brand/photo/poultry-eggs-tray.webp', en: 'Egg production', ar: 'إنتاج البيض', tag: 'bg-vcs-amber', tagText: 'text-vcs-deep' }
 ];
 const DURATION = 5500;
 
@@ -27,12 +28,12 @@ const HeroVisual = ({ isArabic }: { isArabic: boolean }) => {
   const s = SLIDES[i];
 
   return (
-    <div className="relative mx-auto w-full max-w-[540px]">
+    <div className="relative mx-auto h-full w-full max-w-[640px]">
       <motion.div
         initial={{ clipPath: 'inset(0 0 100% 0)' }}
         animate={{ clipPath: 'inset(0 0 0% 0)' }}
         transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-        className="relative aspect-[5/6] overflow-hidden bg-vcs-ink"
+        className="relative aspect-[4/3] overflow-hidden bg-vcs-ink lg:aspect-auto lg:h-full"
       >
         <AnimatePresence initial={false}>
           <motion.img
@@ -87,7 +88,7 @@ const HeroVisual = ({ isArabic }: { isArabic: boolean }) => {
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 1.1, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute -bottom-8 start-[-1.5rem] hidden max-w-[300px] bg-white p-5 text-vcs-deep shadow-[0_30px_60px_-25px_rgba(0,0,0,0.5)] sm:block lg:start-[-3rem]"
+        className="absolute bottom-10 start-[-1.5rem] hidden max-w-[280px] bg-white p-4 text-vcs-deep shadow-[0_30px_60px_-25px_rgba(0,0,0,0.5)] sm:block lg:start-[-3rem]"
       >
         <div className="flex items-start gap-3">
           <VCheck className="mt-1 h-5 w-6 shrink-0" delay={1.5} />

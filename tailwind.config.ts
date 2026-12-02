@@ -8,6 +8,18 @@ export default {
   theme: {
   	extend: {
   		colors: {
+  			vcs: {
+  				teal: '#126F7C',
+  				deep: '#0C4A53',
+  				ink: '#08343B',
+  				grey: '#DEDDDD',
+  				stone: '#8A8D8F',
+  				cream: '#F4EFE6',
+  				sand: '#E9E1D3',
+  				amber: '#E3A23B',
+  				charcoal: '#2B2F31',
+  				mist: '#9FC3C8'
+  			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			sidebar: {
@@ -80,15 +92,32 @@ export default {
   				to: {
   					height: '0'
   				}
+  			},
+  			marquee: {
+  				from: { transform: 'translateX(0)' },
+  				to: { transform: 'translateX(-50%)' }
+  			},
+  			'marquee-rtl': {
+  				from: { transform: 'translateX(0)' },
+  				to: { transform: 'translateX(50%)' }
+  			},
+  			'grain-drift': {
+  				from: { backgroundPosition: '0 0' },
+  				to: { backgroundPosition: '600px 600px' }
   			}
   		},
   		animation: {
   			'accordion-down': 'accordion-down 0.2s ease-out',
-  			'accordion-up': 'accordion-up 0.2s ease-out'
+  			'accordion-up': 'accordion-up 0.2s ease-out',
+  			marquee: 'marquee 38s linear infinite',
+  			'marquee-rtl': 'marquee-rtl 38s linear infinite',
+  			'grain-drift': 'grain-drift 60s linear infinite'
   		},
   		fontFamily: {
-  			sans: ['var(--font-geist-sans)'],
-  			mono: ['var(--font-geist-mono)']
+  			sans: ['var(--font-body)', 'var(--font-arabic)', 'system-ui', 'sans-serif'],
+  			body: ['var(--font-body)', 'var(--font-arabic)', 'system-ui', 'sans-serif'],
+  			display: ['var(--font-display)', 'var(--font-arabic)', 'system-ui', 'sans-serif'],
+  			arabic: ['var(--font-arabic)', 'system-ui', 'sans-serif']
   		}
   	}
   },

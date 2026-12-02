@@ -8,6 +8,7 @@ import { getNavLinks } from '@/config/navigation';
 import LanguageToggle from '@/components/LanguageToggle';
 import { useLanguage } from '@/context/LanguageContext';
 import { ScrollProgress } from '@/components/motion/Motion';
+import { href } from '@/lib/i18n';
 
 const Header = () => {
   const [open, setOpen] = useState(false);
@@ -33,7 +34,7 @@ const Header = () => {
         }`}
       >
         <div className={`container mx-auto flex items-center justify-between gap-6 px-4 transition-all duration-500 ${scrolled ? 'py-2.5' : 'py-4'}`}>
-          <Link href="/#home" onClick={() => setOpen(false)} className="shrink-0" aria-label="VETCARESYRIA home">
+          <Link href={href(language, '#home')} onClick={() => setOpen(false)} className="shrink-0" aria-label="VETCARESYRIA home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/brand/logo/logo_horizontal_fullcolor.svg"
@@ -51,7 +52,7 @@ const Header = () => {
             ))}
             <LanguageToggle />
             <Link
-              href="/#contact"
+              href={href(language, '#contact')}
               className="bg-vcs-teal px-5 py-2.5 text-sm font-bold text-white transition-colors duration-300 hover:bg-vcs-deep"
             >
               {isArabic ? 'تواصل معنا' : 'Contact us'}

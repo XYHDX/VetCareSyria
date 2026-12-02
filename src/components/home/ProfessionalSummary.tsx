@@ -25,7 +25,7 @@ const ProfessionalSummary = () => {
     <section id="about" dir={isArabic ? 'rtl' : 'ltr'} className="scroll-mt-28 bg-vcs-cream py-20 md:py-28">
       <div className="container mx-auto grid items-center gap-12 px-4 lg:grid-cols-2 lg:gap-20">
         <Reveal dir={isArabic ? 'left' : 'right'} className="relative">
-          <ParallaxImage src="/brand/photo/farmer-feeding-cow.webp" alt={isArabic ? 'مربية تطعم بقرة في حظيرة' : 'Farmer feeding a dairy cow in a barn'} className="aspect-[4/5] w-full" />
+          <ParallaxImage src="/brand/photo/poultry-hen-in-hand.webp" alt={isArabic ? 'مربٍّ يحمل دجاجة سليمة' : 'Farmer holding a healthy hen'} className="aspect-[4/5] w-full" />
           <div className="absolute bottom-0 start-0 bg-vcs-deep px-6 py-5 text-white">
             <div className="font-display text-4xl font-bold">20+</div>
             <div className="text-sm text-vcs-mist">{isArabic ? 'عاماً في خدمة المربين' : 'years serving Syrian farmers'}</div>

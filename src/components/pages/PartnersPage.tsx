@@ -28,7 +28,7 @@ const PartnersContent = () => {
               </p>
             </Reveal>
             <Reveal delay={0.15}>
-              <Link href="/#products" className="inline-flex items-center border border-white/40 px-6 py-3.5 font-bold text-white transition-colors hover:border-white hover:bg-white/10">
+              <Link href={href(language, '#products')} className="inline-flex items-center border border-white/40 px-6 py-3.5 font-bold text-white transition-colors hover:border-white hover:bg-white/10">
                 {isArabic ? 'العودة إلى الرئيسية' : 'Back to homepage'}
               </Link>
             </Reveal>
@@ -73,8 +73,11 @@ const PartnersContent = () => {
   );
 };
 
-const PartnersPage = () => (
-  <LanguageProvider>
+import type { Lang } from '@/lib/i18n';
+import { href } from '@/lib/i18n';
+
+const PartnersPage = ({ lang }: { lang: Lang }) => (
+  <LanguageProvider lang={lang}>
     <MotionRoot>
       <PartnersContent />
     </MotionRoot>

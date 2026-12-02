@@ -110,7 +110,7 @@ const Contact = () => {
           )}
           <div className="relative mt-10 hidden aspect-[3/2] overflow-hidden lg:block">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/photo/cattle-barn-feeding.webp" alt="" className="h-full w-full object-cover" loading="lazy" />
+            <img src="/brand/photo/poultry-flock-closeup.webp" alt="" className="h-full w-full object-cover" loading="lazy" />
           </div>
         </Reveal>
 

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useLanguage } from '@/context/LanguageContext';
 import Image from 'next/image';
 import { partners } from '@/data/partners';
+import { href } from '@/lib/i18n';
 import { Reveal, Stagger, StaggerItem, VCheck } from '@/components/motion/Motion';
 
 const Products = () => {
@@ -25,7 +26,7 @@ const Products = () => {
             </p>
           </Reveal>
           <Reveal delay={0.15}>
-            <Link href="/partners" className="group inline-flex items-center gap-3 bg-vcs-deep px-6 py-3.5 font-bold text-white transition-colors hover:bg-vcs-teal">
+            <Link href={href(language, '/partners')} className="group inline-flex items-center gap-3 bg-vcs-deep px-6 py-3.5 font-bold text-white transition-colors hover:bg-vcs-teal">
               {isArabic ? 'كل الشركاء والمنتجات' : 'All partners & products'}
               <span className="inline-block transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1">→</span>
             </Link>
@@ -59,7 +60,7 @@ const Products = () => {
                   </ul>
                   <div className="mt-auto flex items-center justify-between pt-6 text-sm font-bold">
                     {extraCount > 0 ? (
-                      <Link href={`/partners#${partner.id}`} className="text-vcs-teal hover:text-vcs-deep">
+                      <Link href={href(language, `/partners#${partner.id}`)} className="text-vcs-teal hover:text-vcs-deep">
                         {isArabic ? `+${extraCount} منتجات أخرى` : `+${extraCount} more products`}
                       </Link>
                     ) : <span />}

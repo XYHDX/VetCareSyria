@@ -16,7 +16,7 @@ const Species = () => {
       bg: 'bg-vcs-amber',
       text: 'text-vcs-deep',
       sub: 'text-vcs-deep/75',
-      photo: '/brand/photo/poultry-hen.webp',
+      photo: '/brand/photo/poultry-flock-closeup.webp',
       panel: '/brand/pattern/panel-grain-amber.webp',
       title: isArabic ? 'الدواجن' : 'Poultry',
       body: isArabic
