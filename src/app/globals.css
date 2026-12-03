@@ -83,6 +83,12 @@ body {
     background-image: url('/brand/pattern/footprint-diag-cream.svg');
     background-size: 180px 240px;
   }
+  /* tiny prints on an even dot-grid, like a dot pattern (Vision & Mission) */
+  .bg-print-dots-deep {
+    background-color: #0c4a53;
+    background-image: url('/brand/pattern/footprint-dots-deep.svg');
+    background-size: 32px 32px;
+  }
   html[dir='rtl'] .bg-prints-deep,
   html[dir='rtl'] .bg-prints-teal,
   html[dir='rtl'] .bg-prints-cream {

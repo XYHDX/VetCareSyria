@@ -5,7 +5,7 @@ import { Mail, Phone, MapPin, Globe, Printer } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { defaultContactData, type Contact } from '@/lib/contact';
 import { motion } from 'motion/react';
-import { Reveal, Stagger, StaggerItem } from '@/components/motion/Motion';
+import { Reveal } from '@/components/motion/Motion';
 import SocialLinks from '@/components/home/SocialLinks';
 
 const Contact = () => {
@@ -97,32 +97,50 @@ const Contact = () => {
               {contact.phone}
             </motion.a>
           )}
-          <SocialLinks contact={contact} isArabic={isArabic} className="mt-10" />
           <div className="relative mt-10 hidden aspect-[3/2] overflow-hidden lg:block">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/photo/poultry-feeder.webp" alt="" className="h-full w-full object-cover" loading="lazy" />
           </div>
         </Reveal>
 
-        <Stagger className="grid grid-cols-1 gap-px self-start bg-vcs-sand sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2" gap={0.06}>
-          {contactLines.map((line) => (
-            <StaggerItem key={`${line.label}-${line.value}`} className="h-full">
-              <div className="group flex h-full items-start gap-4 bg-white p-6 transition-colors duration-300 hover:bg-vcs-deep">
-                <div className="mt-0.5 transition-colors [&_svg]:transition-colors group-hover:[&_svg]:text-vcs-amber">{line.icon}</div>
-                <div className="min-w-0">
-                  <div className="eyebrow text-vcs-stone transition-colors group-hover:text-vcs-mist">{line.label}</div>
-                  {line.href ? (
-                    <a href={line.href} className="mt-1 block text-[15px] font-semibold text-vcs-deep transition-colors [overflow-wrap:anywhere] group-hover:text-white" dir="auto">
-                      {line.value}
-                    </a>
-                  ) : (
-                    <div className="mt-1 break-words font-semibold text-vcs-deep transition-colors group-hover:text-white" dir="auto">{line.value}</div>
-                  )}
-                </div>
+        {/* every cell moves like the social buttons: springs in, lifts on hover, fills from the bottom */}
+        <div className="grid grid-cols-1 gap-px self-start bg-vcs-sand sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+          {contactLines.map((line, i) => (
+            <motion.div
+              key={`${line.label}-${line.value}`}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.06 * i, type: 'spring', stiffness: 320, damping: 22 }}
+              whileHover={{ y: -4 }}
+              className="group relative flex h-full items-start gap-4 overflow-hidden bg-white p-6 transition-shadow duration-300 hover:z-10 hover:shadow-[0_18px_40px_-18px_rgba(12,74,83,0.55)]"
+            >
+              <span className="absolute inset-0 origin-bottom scale-y-0 bg-vcs-deep transition-transform duration-300 ease-out group-hover:scale-y-100" aria-hidden />
+              <div className="relative mt-0.5 transition-colors [&_svg]:transition-colors group-hover:[&_svg]:text-vcs-amber">{line.icon}</div>
+              <div className="relative min-w-0">
+                <div className="eyebrow text-vcs-stone transition-colors group-hover:text-vcs-mist">{line.label}</div>
+                {line.href ? (
+                  <a href={line.href} className="mt-1 block text-[15px] font-semibold text-vcs-deep transition-colors [overflow-wrap:anywhere] group-hover:text-white" dir="auto">
+                    {line.value}
+                  </a>
+                ) : (
+                  <div className="mt-1 break-words font-semibold text-vcs-deep transition-colors group-hover:text-white" dir="auto">{line.value}</div>
+                )}
               </div>
-            </StaggerItem>
+            </motion.div>
           ))}
-        </Stagger>
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.06 * contactLines.length, type: 'spring', stiffness: 320, damping: 22 }}
+              whileHover={{ y: -4 }}
+            className="group relative overflow-hidden bg-white p-6 transition-shadow duration-300 hover:z-10 hover:shadow-[0_18px_40px_-18px_rgba(12,74,83,0.55)] sm:col-span-2 lg:col-span-1 xl:col-span-2"
+          >
+            <span className="absolute inset-0 origin-bottom scale-y-0 bg-vcs-deep transition-transform duration-300 ease-out group-hover:scale-y-100" aria-hidden />
+            <SocialLinks contact={contact} isArabic={isArabic} className="relative" />
+          </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -1,26 +1,19 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { PRINT_D } from '@/components/motion/Footprints';
 
 type Stamp = { id: number; x: number; y: number; rot: number };
 
 /**
- * Pointer motion (mouse / trackpad only): a square brand ring trails the cursor with a spring,
- * grows over links and buttons, and the pointer leaves small chicken prints as it moves.
+ * Pointer motion (mouse / trackpad only): the pointer leaves small chicken prints as it moves.
  * The native cursor stays visible, so nothing about clicking changes.
  */
 const PointerFX = () => {
   const reduce = useReducedMotion();
   const [enabled, setEnabled] = useState(false);
-  const [active, setActive] = useState(false);
-  const [visible, setVisible] = useState(false);
   const [stamps, setStamps] = useState<Stamp[]>([]);
-  const x = useMotionValue(-100);
-  const y = useMotionValue(-100);
-  const rx = useSpring(x, { stiffness: 380, damping: 32, mass: 0.5 });
-  const ry = useSpring(y, { stiffness: 380, damping: 32, mass: 0.5 });
   const last = useRef<{ x: number; y: number } | null>(null);
   const side = useRef(1);
   const nextId = useRef(0);
@@ -38,11 +31,6 @@ const PointerFX = () => {
     const STRIDE = 64;
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
-      x.set(e.clientX);
-      y.set(e.clientY);
-      setVisible(true);
-      const el = e.target as Element | null;
-      setActive(!!el?.closest('a, button, [role="button"], input, textarea, select, label'));
 
       const p = last.current;
       if (!p) { last.current = { x: e.clientX, y: e.clientY }; return; }
@@ -57,14 +45,14 @@ const PointerFX = () => {
       setStamps((cur) => [...cur.slice(-10), { id, x: e.clientX - ddx * 0.5 + nx * s * 7, y: e.clientY - ddy * 0.5 + ny * s * 7, rot: heading + s * 9 }]);
       window.setTimeout(() => setStamps((cur) => cur.filter((st) => st.id !== id)), 1100);
     };
-    const onLeave = () => { setVisible(false); last.current = null; };
+    const onLeave = () => { last.current = null; };
     window.addEventListener('pointermove', onMove, { passive: true });
     document.documentElement.addEventListener('pointerleave', onLeave);
     return () => {
       window.removeEventListener('pointermove', onMove);
       document.documentElement.removeEventListener('pointerleave', onLeave);
     };
-  }, [enabled, x, y]);
+  }, [enabled]);
 
   if (!enabled) return null;
 
@@ -86,19 +74,6 @@ const PointerFX = () => {
           </motion.svg>
         ))}
       </AnimatePresence>
-      <motion.div
-        className="absolute left-0 top-0"
-        style={{ x: rx, y: ry }}
-        animate={{ opacity: visible ? 1 : 0 }}
-        transition={{ duration: 0.2 }}
-      >
-        <motion.div
-          className="border-2 border-vcs-amber"
-          style={{ x: '-50%', y: '-50%' }}
-          animate={{ width: active ? 52 : 30, height: active ? 52 : 30, rotate: active ? 45 : 0, backgroundColor: active ? 'rgba(227,162,59,0.14)' : 'rgba(227,162,59,0)' }}
-          transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-        />
-      </motion.div>
     </div>
   );
 };

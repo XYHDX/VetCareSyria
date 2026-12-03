@@ -34,8 +34,8 @@ const SocialLinks = ({ contact, isArabic, className = '' }: { contact: Contact; 
 
   return (
     <div className={className}>
-      <p className="eyebrow text-vcs-stone">{isArabic ? 'تابعنا' : 'Follow us'}</p>
-      <ul className="mt-4 flex gap-3">
+      <p className="eyebrow text-vcs-stone transition-colors group-hover:text-vcs-mist">{isArabic ? 'تابعنا' : 'Follow us'}</p>
+      <ul className="mt-3 flex flex-wrap gap-3">
         {items.map((it, i) => (
           <motion.li
             key={it.key}
@@ -52,10 +52,10 @@ const SocialLinks = ({ contact, isArabic, className = '' }: { contact: Contact; 
               title={it.label}
               whileHover={{ y: -4 }}
               whileTap={{ scale: 0.92 }}
-              className="group relative flex h-12 w-12 items-center justify-center overflow-hidden border border-vcs-teal/30 bg-white text-vcs-teal"
+              className="group/s relative flex h-12 w-12 items-center justify-center overflow-hidden border border-vcs-teal/30 bg-white text-vcs-teal"
             >
-              <span className="absolute inset-0 origin-bottom scale-y-0 bg-vcs-teal transition-transform duration-300 ease-out group-hover:scale-y-100" aria-hidden />
-              <svg viewBox="0 0 24 24" className="relative h-5 w-5 transition-colors duration-300 group-hover:text-white" aria-hidden>
+              <span className="absolute inset-0 origin-bottom scale-y-0 bg-vcs-teal transition-transform duration-300 ease-out group-hover/s:scale-y-100" aria-hidden />
+              <svg viewBox="0 0 24 24" className="relative h-5 w-5 transition-colors duration-300 group-hover/s:text-white" aria-hidden>
                 {ICONS[it.key]}
               </svg>
             </motion.a>
