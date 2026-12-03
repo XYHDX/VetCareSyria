@@ -34,8 +34,16 @@ const SocialLinks = ({ contact, isArabic, className = '' }: { contact: Contact; 
 
   return (
     <div className={className}>
-      <p className="eyebrow text-vcs-stone transition-colors group-hover:text-vcs-mist">{isArabic ? 'تابعنا' : 'Follow us'}</p>
-      <ul className="mt-3 flex flex-wrap gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+      <div>
+        <p className="eyebrow text-vcs-stone transition-colors group-hover:text-vcs-mist">{isArabic ? 'تابعنا' : 'Follow us'}</p>
+        {contact.socialHandle && (
+          <p className="mt-1 font-display text-xl font-bold text-vcs-deep transition-colors group-hover:text-white" dir="ltr">
+            {contact.socialHandle}
+          </p>
+        )}
+      </div>
+      <ul className="flex flex-wrap gap-3">
         {items.map((it, i) => (
           <motion.li
             key={it.key}
@@ -62,6 +70,7 @@ const SocialLinks = ({ contact, isArabic, className = '' }: { contact: Contact; 
           </motion.li>
         ))}
       </ul>
+      </div>
     </div>
   );
 };

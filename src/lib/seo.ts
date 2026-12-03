@@ -84,6 +84,7 @@ export const jsonLd = (lang: Lang) => {
     slogan: ar ? 'صحة الحيوان هي اهتمامنا' : 'Animal health is our concern',
     description: COPY[lang].description,
     foundingDate: '2005',
+    sameAs: ['https://www.facebook.com/vetcaresyria', 'https://www.instagram.com/vetcaresyria', 'https://x.com/vetcaresyria'],
     foundingLocation: { '@type': 'Place', name: 'Damascus, Syria' },
     founder: [
       { '@type': 'Person', name: 'Dr. Haysam Demeriah', jobTitle: 'Co-Owner & Technical Manager' },

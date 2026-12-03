@@ -12,6 +12,7 @@ export interface Contact {
   instagramUrl?: string;
   twitterUrl?: string;
   whatsappUrl?: string;
+  socialHandle?: string;
   showContactForm: boolean;
   emailNotifications: boolean;
 }
@@ -27,10 +28,11 @@ export const defaultContactData: Contact = {
   poBox: '8446, Damascus, Syria',
   website: 'www.vetcaresyria.com',
   linkedinUrl: '',
-  facebookUrl: '',
-  instagramUrl: '',
-  twitterUrl: '',
+  facebookUrl: 'https://www.facebook.com/vetcaresyria',
+  instagramUrl: 'https://www.instagram.com/vetcaresyria',
+  twitterUrl: 'https://x.com/vetcaresyria',
   whatsappUrl: '',
+  socialHandle: '@vetcaresyria',
   showContactForm: true,
   emailNotifications: true
 };
