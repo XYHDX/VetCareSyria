@@ -8,3 +8,6 @@ tsconfig.tsbuildinfo
 .claude/
 # brand kit lives outside the website repo
 /brand/
+
+# static export
+/out/

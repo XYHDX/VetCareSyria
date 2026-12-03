@@ -1,7 +1,8 @@
 import { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // STATIC_EXPORT=1 pnpm build:static -> plain HTML/CSS/JS in out/ (for local testing or any static host)
+  ...(process.env.STATIC_EXPORT ? { output: 'export' as const, trailingSlash: true } : {}),
   images: {
     unoptimized: true,
   },

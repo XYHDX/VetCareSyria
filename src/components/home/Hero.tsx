@@ -5,6 +5,7 @@ import { motion } from 'motion/react';
 import { ArrowRight, ArrowLeft } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import HeroVisual from '@/components/home/HeroVisual';
+import PartnerMarquee from '@/components/home/PartnerMarquee';
 import { WordRise } from '@/components/motion/Motion';
 
 const Hero = () => {
@@ -14,7 +15,7 @@ const Hero = () => {
 
   return (
     <section id="home" dir={isArabic ? 'rtl' : 'ltr'} className="relative isolate overflow-hidden bg-vcs-deep scroll-mt-28 text-white">
-      <div className="container relative z-10 mx-auto grid items-center gap-8 px-4 pb-8 pt-10 md:pt-14 lg:h-[calc(100svh-15.5rem)] lg:min-h-[460px] lg:max-h-[720px] lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:pb-14 lg:pt-8">
+      <div className="container relative z-10 mx-auto grid grid-cols-[minmax(0,1fr)] items-center gap-8 px-4 pb-8 pt-10 md:pt-14 lg:h-[calc(100svh-15.5rem)] lg:min-h-[460px] lg:max-h-[720px] lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:pb-14 lg:pt-8">
         <div>
           <motion.p
             initial={{ opacity: 0, y: 12 }}
@@ -56,6 +57,9 @@ const Hero = () => {
             </Link>
           </motion.div>
         </div>
+
+        {/* mobile / tablet only: partners bar sits between the text and the photo so it shows on the first screen */}
+        <PartnerMarquee className="mx-[calc(50%-50vw)] text-vcs-charcoal lg:hidden" />
 
         <div className="h-full min-h-0">
           <HeroVisual isArabic={isArabic} />

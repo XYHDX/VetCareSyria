@@ -4,13 +4,13 @@ import { useLanguage } from '@/context/LanguageContext';
 import { partners } from '@/data/partners';
 import { Marquee } from '@/components/motion/Motion';
 
-const PartnerMarquee = () => {
+const PartnerMarquee = ({ className = '' }: { className?: string }) => {
   const { language } = useLanguage();
   const isArabic = language === 'ar';
   const list = partners;
 
   return (
-    <section className="border-b border-vcs-sand bg-white py-5" aria-label={isArabic ? 'شركاؤنا الدوليون' : 'Our international partners'}>
+    <section className={`border-b border-vcs-sand bg-white py-5 ${className}`} aria-label={isArabic ? 'شركاؤنا الدوليون' : 'Our international partners'}>
       <div className="container mx-auto mb-3 px-4" dir={isArabic ? 'rtl' : 'ltr'}>
         <p className="eyebrow text-vcs-stone">{isArabic ? 'شركاؤنا الدوليون' : 'Trusted international partners'}</p>
       </div>

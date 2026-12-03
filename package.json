@@ -9,6 +9,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:static": "STATIC_EXPORT=1 next build",
+    "serve:static": "python3 -m http.server 4173 --directory out",
     "start": "next start",
     "lint": "next lint",
     "build:worker": "opennextjs-cloudflare",

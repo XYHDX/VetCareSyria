@@ -23,7 +23,8 @@ export default function HomePage({ lang }: { lang: Lang }) {
           <Header />
           <main className="flex-grow">
             <Hero />
-            <PartnerMarquee />
+            {/* desktop: under the hero; mobile: inside the hero, above the photo */}
+            <PartnerMarquee className="hidden lg:block" />
             <ProfessionalSummary />
             <StatsBand />
             <Species />
