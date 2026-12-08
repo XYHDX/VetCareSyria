@@ -32,8 +32,7 @@ const Species = () => {
       text: 'text-white',
       sub: 'text-white/75',
       photos: [
-        { src: '/brand/photo/cattle-dairy-cow.webp', alt: isArabic ? 'أبقار' : 'Cows', pos: 'object-[72%_50%]' },
-        { src: '/brand/photo/awassi-sheep.webp', alt: isArabic ? 'أغنام العواس' : 'Awassi sheep', pos: 'object-left' }
+        { src: '/brand/photo/cattle-dairy-cow.webp', alt: isArabic ? 'أبقار' : 'Cows', pos: 'object-[72%_50%]' }
       ],
       print: '#FFFFFF',
       accent: '#E3A23B',
@@ -96,15 +95,6 @@ const Species = () => {
             </Reveal>
           ))}
         </div>
-
-        {/* attribution required by the photo's CC BY-SA licence */}
-        <p className="mt-4 text-xs text-vcs-charcoal/60">
-          {isArabic ? 'صورة أغنام العواس: ' : 'Awassi photo: '}
-          <a href="https://commons.wikimedia.org/wiki/File:Awassi_sheep_Bulgaria_01.jpg" target="_blank" rel="noreferrer" className="underline"><bdi>Томасина</bdi></a>
-          {isArabic ? '، ' : ', '}
-          <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noreferrer" className="underline"><bdi>CC BY-SA 4.0</bdi></a>
-          {isArabic ? '، مقتطعة' : ', cropped'}
-        </p>
       </div>
     </section>
   );

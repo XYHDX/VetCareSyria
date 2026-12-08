@@ -28,7 +28,7 @@ const ProfessionalSummary = () => {
           <ParallaxImage src="/brand/photo/poultry-flock-wall.webp" alt={isArabic ? 'قطيع دجاج سليم' : 'A healthy flock of hens'} className="aspect-[4/5] w-full" />
           <div className="absolute bottom-0 start-0 bg-vcs-deep px-6 py-5 text-white">
             <div className="font-display text-4xl font-bold">20+</div>
-            <div className="text-sm text-vcs-mist">{isArabic ? 'عاماً في خدمة المربين' : 'years serving Syrian farmers'}</div>
+            <div className="text-sm text-vcs-mist">{isArabic ? 'عاماً في خدمة مربي الدواجن السوريين' : 'years serving Syrian Poultry farmers'}</div>
           </div>
           <div className="absolute -end-3 -top-3 h-24 w-24 bg-vcs-amber md:-end-5 md:-top-5" aria-hidden />
         </Reveal>
@@ -37,7 +37,7 @@ const ProfessionalSummary = () => {
           <Reveal>
             <p className="eyebrow text-vcs-teal">{isArabic ? 'من نحن' : 'Who we are'}</p>
             <h2 className="mt-4 font-display text-4xl font-bold leading-tight text-vcs-deep md:text-5xl">
-              {isArabic ? 'شريك المربين السوريين منذ 2005' : 'Partner to Syrian farmers since 2005'}
+              {isArabic ? 'شريك مربي الدواجن السوريين منذ 2005' : 'Partner to Syrian Poultry farmers since 2005'}
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-vcs-charcoal/85">
               {isArabic
