@@ -5,13 +5,13 @@ import { motion, useScroll, useTransform } from 'motion/react';
 import { useLanguage } from '@/context/LanguageContext';
 
 const PHOTOS = [
-  ['poultry-flock', 'Hens around a feeder', 'دجاج حول معلف'],
-  ['poultry-chicks', 'Chicks with a hen', 'صيصان مع دجاجة'],
-  ['poultry-coop', 'Hens in a poultry house', 'دجاج في المدجنة'],
-  ['poultry-feeder', 'Rooster and hen at a feeder', 'ديك ودجاجة عند المعلف'],
+  ['poultry-flock', 'White chicken flock', 'قطيع دجاج أبيض'],
+  ['poultry-chicks', 'Chicks with a white hen', 'صيصان مع دجاجة بيضاء'],
+  ['poultry-coop', 'White chickens in a poultry house', 'دجاج أبيض في المدجنة'],
+  ['poultry-feeder', 'White hens', 'دجاج أبيض'],
   ['poultry-hen', 'Healthy hen', 'دجاجة سليمة'],
   ['poultry-eggs-tray', 'Fresh eggs', 'بيض طازج'],
-  ['cattle-dairy-cow', 'Dairy cows', 'أبقار حلوب'],
+  ['large-animals', 'Cows and sheep', 'أبقار وأغنام'],
   ['poultry-flock-wall', 'Flock of hens', 'قطيع دجاج']
 ];
 

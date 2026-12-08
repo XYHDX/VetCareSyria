@@ -31,7 +31,7 @@ const Species = () => {
       bg: 'bg-vcs-teal',
       text: 'text-white',
       sub: 'text-white/75',
-      photo: '/brand/photo/cattle-dairy-cow.webp',
+      photo: '/brand/photo/large-animals.webp',
       print: '#FFFFFF',
       accent: '#E3A23B',
       title: isArabic ? 'المواشي' : 'Large animals',
