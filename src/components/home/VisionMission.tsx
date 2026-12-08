@@ -25,12 +25,12 @@ const VisionMission = () => {
   const values = isArabic
     ? [
       ['الانتماء', 'نساهم في تطوير قطاع الثروة الحيوانية، أحد أهم قطاعات الاقتصاد السوري.'],
-      ['الالتزام والشراكة', 'علاقات طويلة الأمد بين المربين السوريين وموردينا العالميين، مع خدمة فنية واحترام كامل لالتزاماتنا.'],
+      ['الالتزام والشراكة', 'علاقات طويلة الأمد بين مربي الدواجن السوريين وموردينا العالميين، مع خدمة فنية واحترام كامل لالتزاماتنا.'],
       ['تطوير الكوادر', 'نستثمر في مهارات فريقنا لبناء كادر متمكّن يرفع أداء مؤسستنا.']
     ]
     : [
       ['Patriotism', 'We contribute to developing Syria’s livestock sector — one of the most important sectors of the economy.'],
-      ['Commitment & Partnership', 'Long-lasting relationships between Syrian farmers and our international suppliers, backed by technical service.'],
+      ['Commitment & Partnership', 'Long-lasting relationships between Syrian Poultry farmers and our international suppliers, backed by technical service.'],
       ['People Development', 'We invest in our team’s skills to build an empowered staff that improves our performance.']
     ];
 
