@@ -11,7 +11,8 @@ const PHOTOS = [
   ['poultry-feeder', 'White hens', 'دجاج أبيض'],
   ['poultry-hen', 'Healthy hen', 'دجاجة سليمة'],
   ['poultry-eggs-tray', 'Fresh eggs', 'بيض طازج'],
-  ['large-animals', 'Cows and sheep', 'أبقار وأغنام'],
+  ['cattle-dairy-cow', 'Dairy cows', 'أبقار حلوب'],
+  ['awassi-sheep', 'Awassi sheep', 'أغنام العواس'],
   ['poultry-flock-wall', 'Flock of hens', 'قطيع دجاج']
 ];
 

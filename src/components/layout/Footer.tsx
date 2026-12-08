@@ -12,8 +12,7 @@ const defaultContact = {
   phone: '+963115852338',
   phoneDisplay: '00963-11-5852338 / 5852339',
   fax: '+963115852340',
-  emailPrimary: 'vetcaresyria@scs-net.org',
-  emailSecondary: 'vetcaresyria@gmail.com',
+  email: 'vetcaresyria@gmail.com',
   website: 'www.vetcaresyria.com'
 };
 
@@ -59,10 +58,7 @@ const Footer = () => {
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="mt-1 h-5 w-5 shrink-0 text-vcs-amber" />
-                <div className="flex flex-col">
-                  <a href={`mailto:${contactDetails.emailPrimary}`} className="transition-colors hover:text-vcs-amber">{contactDetails.emailPrimary}</a>
-                  <a href={`mailto:${contactDetails.emailSecondary}`} className="transition-colors hover:text-vcs-amber">{contactDetails.emailSecondary}</a>
-                </div>
+                <a href={`mailto:${contactDetails.email}`} className="transition-colors hover:text-vcs-amber">{contactDetails.email}</a>
               </li>
               <li className="flex items-start gap-3">
                 <Globe className="mt-1 h-5 w-5 shrink-0 text-vcs-amber" />

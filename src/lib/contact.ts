@@ -18,8 +18,7 @@ export interface Contact {
 }
 
 export const defaultContactData: Contact = {
-  email: 'vetcaresyria@scs-net.org',
-  emailSecondary: 'vetcaresyria@gmail.com',
+  email: 'vetcaresyria@gmail.com',
   phone: '00963-11-5852338',
   phoneAlt: '00963-11-5852339',
   fax: '00963-11-5852340',
