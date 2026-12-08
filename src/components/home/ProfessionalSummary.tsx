@@ -10,13 +10,13 @@ const ProfessionalSummary = () => {
   const points = isArabic
     ? [
       'منتجات مسجّلة ومعتمدة من مديرية الصحة الحيوانية.',
-      'شركاء دوليون موثوقون بمعايير GMP.',
+      'شركاء دوليون موثوقون.',
       'دعم فني ميداني في معظم المحافظات السورية.',
       'منشأة بمساحة 1400 م² في المدينة الصناعية بعدرا.'
     ]
     : [
       'Every product registered and approved by the Directorate of Animal Health.',
-      'Trusted international partners with GMP-certified manufacturing.',
+      'Trusted international partners.',
       'Technical field support across most Syrian governorates.',
       'A 1,400 m² facility in Adra Industrial City — offices and warehouse.'
     ];
