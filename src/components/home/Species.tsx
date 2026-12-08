@@ -10,7 +10,10 @@ const Species = () => {
   const { language } = useLanguage();
   const isArabic = language === 'ar';
 
-  const items = [
+  const items: {
+    key: string; pct: number; bg: string; text: string; sub: string; print: string; accent: string; title: string; body: string;
+    photos: { src: string; alt: string; pos: string; credit?: string; creditText?: string }[];
+  }[] = [
     {
       key: 'poultry',
       pct: 85,
@@ -32,7 +35,15 @@ const Species = () => {
       text: 'text-white',
       sub: 'text-white/75',
       photos: [
-        { src: '/brand/photo/cattle-dairy-cow.webp', alt: isArabic ? 'أبقار' : 'Cows', pos: 'object-[72%_50%]' }
+        { src: '/brand/photo/cattle-dairy-cow.webp', alt: isArabic ? 'أبقار' : 'Cows', pos: 'object-[72%_50%]' },
+        {
+          src: '/brand/photo/awassi-sheep.webp',
+          alt: isArabic ? 'أغنام العواس' : 'Awassi sheep',
+          pos: 'object-left',
+          // CC BY-SA 4.0 requires attribution: the photo links to its source page instead of showing a caption
+          credit: 'https://commons.wikimedia.org/wiki/File:Awassi_sheep_Bulgaria_01.jpg',
+          creditText: 'Томасина, CC BY-SA 4.0, cropped'
+        }
       ],
       print: '#FFFFFF',
       accent: '#E3A23B',
@@ -68,6 +79,9 @@ const Species = () => {
                         className={`absolute inset-0 h-full w-full object-cover ${p.pos}`}
                         loading="eager"
                       />
+                      {p.credit && (
+                        <a href={p.credit} target="_blank" rel="noreferrer" title={p.creditText} aria-label={`${p.alt} — ${p.creditText}`} className="absolute inset-0" />
+                      )}
                     </div>
                   ))}
                 </div>
