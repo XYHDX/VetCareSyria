@@ -6,7 +6,7 @@ export type Partner = {
   products: string[];
 };
 
-export const partners: Partner[] = [
+const allPartners: Partner[] = [
   {
     id: 'zenex',
     name: 'Zenex',
@@ -26,29 +26,33 @@ export const partners: Partner[] = [
     name: 'Boehringer Ingelheim',
     website: 'https://www.boehringer-ingelheim.com/animal-health',
     logo: '/images/partners/bi.png',
+    products: ['Gallivac IB88 NEO', 'Bioral H120 NEO', 'Gallimune H9+ND']
+  },
+  {
+    id: 'msd-animal-health',
+    name: 'MSD Animal Health',
+    website: 'https://www.msd-animal-health-me.com/',
+    logo: '/images/partners/msd.png',
     products: [
-      'BEST AI+ ND',
-      'Bioluze',
-      'VOLVAC ND LASOTA MLV',
-      'Vaxx HVT+ IBD',
-      'Volvac ND+IB+EDS KV',
-      'Bar Vac 10',
-      'Volvac ND coc',
-      'Volvac IBD MLV GUMBORO',
-      'Diftosec',
-      'Gallivac IB88 NEO (DS 1000)',
-      'Gallivac IB88 NEO (DS 2000)',
-      'Bioral H120 NEO',
-      'Avinew NEO',
-      'Gallivac IBD S706 NEO',
-      'IMopest',
-      'Gallimune H9+ND',
-      'Gallimune 201'
+      'Cobactan LC',
+      'Cobactan 2.5%',
+      'Chronogest CR',
+      'Receptal',
+      'Folligon + Diluent 5 ml',
+      'Nobivac DHPPi',
+      'Nobivac Lepto',
+      'Nafpenzal DC',
+      'Metricure',
+      'Chorulon + Diluent 5 ml',
+      'Mastijet Fort',
+      'Nobivac Tricat Trio vaccine',
+      'Nobivac Rabies vaccine'
     ]
   },
   {
     id: 'sanzyme',
     name: 'Sanzyme',
+    website: 'https://www.sanzymebiologics.com',
     logo: '/images/partners/sanzyme.png',
     products: ['Sporich Total 8B', 'Prome Max 8B']
   },
@@ -67,3 +71,6 @@ export const partners: Partner[] = [
     products: ['Vemozyme P', 'Vemozyme R', 'Vemozyme 50F', 'Vemozyme 50', 'Vemozyme F5000 NTP']
   }
 ];
+
+/** Sorted by number of products, most first (ties keep their original order). */
+export const partners: Partner[] = [...allPartners].sort((a, b) => b.products.length - a.products.length);
