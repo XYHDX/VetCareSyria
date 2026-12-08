@@ -15,7 +15,7 @@
 - Anpario: Anpro UB, Anpro, Salgard liquid, Genex poultry, Zetox, Orego stim powder, Orego stim liquid
 - Zenex: Stresroak premix, Stresroak liquid, Superliv liquid, AyucalD premix, Ayucal liquid
 - Vemo: Vemozyme P, Vemozyme R, Vemozyme 50F, Vemozyme 50, Vemozyme F5000 NTP
-- Boehringer Ingelheim: Gallivac IB88 NEO (DS 1000), Gallivac IB88 NEO (DS 2000), Bioral H120 NEO, Gallimune H9+ND
+- Boehringer Ingelheim: Gallivac IB88 NEO, Bioral H120 NEO, Gallimune H9+ND
 - Alestesharia for Poultry & Feed: Layer Production Premix 1.5%, Breeder Production Premix, Broiler Starter Premix, Broiler Grower Premix 2.5%
 - Sanzyme: Sporich Total 8B, Prome Max 8B
 

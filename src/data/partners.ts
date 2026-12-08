@@ -26,7 +26,7 @@ const allPartners: Partner[] = [
     name: 'Boehringer Ingelheim',
     website: 'https://www.boehringer-ingelheim.com/animal-health',
     logo: '/images/partners/bi.png',
-    products: ['Gallivac IB88 NEO (DS 1000)', 'Gallivac IB88 NEO (DS 2000)', 'Bioral H120 NEO', 'Gallimune H9+ND']
+    products: ['Gallivac IB88 NEO', 'Bioral H120 NEO', 'Gallimune H9+ND']
   },
   {
     id: 'msd-animal-health',
