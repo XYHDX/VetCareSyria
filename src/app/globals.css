@@ -102,6 +102,11 @@ body {
   }
 }
 
+/* Arabic letters need more room between lines than Latin ones */
+html[dir='rtl'] h2.font-display {
+  line-height: 1.4;
+}
+
 /* Respect users who ask for less motion */
 @media (prefers-reduced-motion: reduce) {
   html {

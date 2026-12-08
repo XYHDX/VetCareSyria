@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Mail, Phone, MapPin, Globe, Printer } from 'lucide-react';
+import { Mail, Phone, MapPin, Globe, Mailbox, Printer } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { defaultContactData, type Contact } from '@/lib/contact';
 import { motion } from 'motion/react';
@@ -18,12 +18,12 @@ const Contact = () => {
     contact.location && {
       icon: <MapPin className="h-5 w-5 text-vcs-teal" />,
       label: isArabic ? 'المكتب الرئيسي' : 'Head Office',
-      value: contact.location
+      value: isArabic ? 'سوريا، ريف دمشق، المدينة الصناعية بعدرا، مبنى 710' : contact.location
     },
     contact.poBox && {
-      icon: <Printer className="h-5 w-5 text-vcs-teal" />,
+      icon: <Mailbox className="h-5 w-5 text-vcs-teal" />,
       label: isArabic ? 'ص.ب' : 'P.O. Box',
-      value: contact.poBox
+      value: isArabic ? '8446، دمشق، سوريا' : contact.poBox
     },
     contact.phone && {
       icon: <Phone className="h-5 w-5 text-vcs-teal" />,
@@ -113,7 +113,7 @@ const Contact = () => {
               viewport={{ once: true }}
               transition={{ delay: 0.06 * i, type: 'spring', stiffness: 320, damping: 22 }}
               whileHover={{ y: -4 }}
-              className="group relative flex h-full items-start gap-4 overflow-hidden bg-white p-6 transition-shadow duration-300 hover:z-10 hover:shadow-[0_18px_40px_-18px_rgba(12,74,83,0.55)]"
+              className={`group relative flex h-full items-start gap-4 overflow-hidden bg-white p-6 transition-shadow duration-300 hover:z-10 hover:shadow-[0_18px_40px_-18px_rgba(12,74,83,0.55)] ${contactLines.length % 2 && i === contactLines.length - 1 ? 'sm:col-span-2 lg:col-span-1 xl:col-span-2' : ''}`}
             >
               <span className="absolute inset-0 origin-bottom scale-y-0 bg-vcs-deep transition-transform duration-300 ease-out group-hover:scale-y-100" aria-hidden />
               <div className="relative mt-0.5 transition-colors [&_svg]:transition-colors group-hover:[&_svg]:text-vcs-amber">{line.icon}</div>

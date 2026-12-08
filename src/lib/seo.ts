@@ -1,33 +1,36 @@
 import type { Metadata } from 'next';
+import { faq } from '@/data/faq';
 import { partners } from '@/data/partners';
 import type { Lang } from '@/lib/i18n';
 
 export const SITE_URL = 'https://www.vetcaresyria.com';
 
+export type PageKey = 'home' | 'partners';
+
 const COPY = {
   en: {
-    title: 'VETCARESYRIA — Veterinary medicines, poultry vaccines & feed additives in Syria',
+    title: 'Veterinary Company in Syria | VETCARESYRIA',
     short: 'VETCARESYRIA — Animal health is our concern',
     description:
-      'VETCARESYRIA (since 2005, Damascus) imports and distributes registered veterinary pharmaceuticals, poultry vaccines and feed additives from Boehringer Ingelheim, MSD Animal Health, Zenex, Anpario, Sanzyme and more — with technical support across Syria.',
-    partnersTitle: 'Partners & products — VETCARESYRIA',
+      'Veterinary company in Damascus, Syria since 2005. Registered veterinary medicines, poultry vaccines and feed additives, with technical field support.',
+    partnersTitle: 'Veterinary Products in Syria: Vaccines & Medicines | VETCARESYRIA',
     partnersDescription:
-      'Veterinary products VETCARESYRIA distributes in Syria from Boehringer Ingelheim, MSD Animal Health, Zenex, Anpario, Sanzyme, Alestesharia and Vemo: poultry vaccines, feed additives, premixes and veterinary medicines.',
+      'Poultry vaccines, veterinary medicines, premixes and feed additives in Syria from MSD Animal Health, Boehringer Ingelheim, Anpario, Zenex and more.',
     locale: 'en_US'
   },
   ar: {
-    title: 'السورية للرعاية البيطرية — أدوية بيطرية ولقاحات دواجن وإضافات علفية في سوريا',
+    title: 'شركة بيطرية في سوريا | السورية للرعاية البيطرية',
     short: 'السورية للرعاية البيطرية — صحة الحيوان هي اهتمامنا',
     description:
-      'السورية للرعاية البيطرية (منذ 2005، دمشق) تستورد وتوزّع أدوية بيطرية ولقاحات دواجن وإضافات علفية مسجّلة من بورينغر إنغلهايم وMSD للصحة الحيوانية وزينكس وأنباريو وسانزايم وغيرها، مع دعم فني في جميع المحافظات السورية.',
-    partnersTitle: 'الشركاء والمنتجات — السورية للرعاية البيطرية',
+      'شركة بيطرية في دمشق، سوريا منذ 2005. استيراد وتوزيع أدوية بيطرية ولقاحات دواجن وإضافات علفية مسجّلة، مع دعم فني في معظم المحافظات السورية.',
+    partnersTitle: 'منتجات بيطرية في سوريا: لقاحات وأدوية | السورية للرعاية البيطرية',
     partnersDescription:
       'المنتجات البيطرية التي توزّعها السورية للرعاية البيطرية في سوريا: لقاحات دواجن وإضافات علفية وبريمكسات وأدوية بيطرية من شركاء دوليين.',
     locale: 'ar_SY'
   }
 } as const;
 
-export const pageMetadata = (lang: Lang, page: 'home' | 'partners'): Metadata => {
+export const pageMetadata = (lang: Lang, page: PageKey): Metadata => {
   const c = COPY[lang];
   const path = page === 'home' ? '' : '/partners';
   const url = `${lang === 'ar' ? '/ar' : ''}${path}` || '/';
@@ -40,8 +43,8 @@ export const pageMetadata = (lang: Lang, page: 'home' | 'partners'): Metadata =>
     applicationName: 'VETCARESYRIA',
     keywords:
       lang === 'ar'
-        ? ['أدوية بيطرية سوريا', 'لقاحات دواجن', 'إضافات علفية', 'السورية للرعاية البيطرية', 'بيطري دمشق', 'صحة الحيوان']
-        : ['veterinary medicines Syria', 'poultry vaccines Syria', 'feed additives Syria', 'VETCARESYRIA', 'animal health Damascus', 'veterinary distributor Syria'],
+        ? ['شركة بيطرية في سوريا', 'شركة أدوية بيطرية سوريا', 'أدوية بيطرية سوريا', 'لقاحات دواجن', 'إضافات علفية', 'السورية للرعاية البيطرية', 'بيطري دمشق', 'صحة الحيوان']
+        : ['veterinary company Syria', 'vet company Syria', 'veterinary medicines Syria', 'poultry vaccines Syria', 'feed additives Syria', 'VETCARESYRIA', 'animal health Damascus', 'veterinary distributor Syria'],
     alternates: {
       canonical: url,
       languages: { en: path || '/', ar: `/ar${path}`, 'x-default': path || '/' }
@@ -58,20 +61,22 @@ export const pageMetadata = (lang: Lang, page: 'home' | 'partners'): Metadata =>
       type: 'website',
       url,
       siteName: 'VETCARESYRIA',
-      title: c.short,
+      title,
       description,
       locale: c.locale,
       alternateLocale: lang === 'ar' ? ['en_US'] : ['ar_SY'],
       images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'VETCARESYRIA' }]
     },
-    twitter: { card: 'summary_large_image', title: c.short, description, images: ['/og-image.png'] },
-    robots: { index: true, follow: true },
+    twitter: { card: 'summary_large_image', title, description, images: ['/og-image.png'] },
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
+    // set GOOGLE_SITE_VERIFICATION in Vercel to verify the site in Google Search Console
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
     formatDetection: { telephone: false }
   };
 };
 
 /** schema.org data so search engines and AI answer engines can read who we are, where, and what we sell. */
-export const jsonLd = (lang: Lang) => {
+export const jsonLd = (lang: Lang, page: PageKey) => {
   const ar = lang === 'ar';
   const org = {
     '@type': ['Organization', 'LocalBusiness'],
@@ -79,7 +84,7 @@ export const jsonLd = (lang: Lang) => {
     name: 'VETCARESYRIA',
     alternateName: ['Vetcaresyria', 'السورية للرعاية البيطرية'],
     url: SITE_URL,
-    logo: `${SITE_URL}/brand/logo/logo_vertical_fullcolor.svg`,
+    logo: `${SITE_URL}/android-chrome-512x512.png`,
     image: `${SITE_URL}/og-image.png`,
     slogan: ar ? 'صحة الحيوان هي اهتمامنا' : 'Animal health is our concern',
     description: COPY[lang].description,
@@ -102,6 +107,10 @@ export const jsonLd = (lang: Lang) => {
     telephone: '+963-11-5852338',
     faxNumber: '+963-11-5852340',
     email: 'vetcaresyria@gmail.com',
+    contactPoint: [
+      { '@type': 'ContactPoint', contactType: 'sales', telephone: '+963-11-5852338', areaServed: 'SY', availableLanguage: ['ar', 'en'] },
+      { '@type': 'ContactPoint', contactType: 'technical support', telephone: '+963-944-254816', areaServed: 'SY', availableLanguage: ['ar', 'en'] }
+    ],
     knowsAbout: ['Veterinary pharmaceuticals', 'Poultry vaccines', 'Feed additives', 'Animal health', 'Livestock', 'Poultry'],
     brand: partners.map((p) => ({ '@type': 'Brand', name: p.name, ...(p.website ? { url: p.website } : {}) })),
     hasOfferCatalog: {
@@ -110,7 +119,7 @@ export const jsonLd = (lang: Lang) => {
       itemListElement: partners.map((p) => ({
         '@type': 'OfferCatalog',
         name: p.name,
-        itemListElement: p.products.map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Product', name, brand: { '@type': 'Brand', name: p.name } } }))
+        itemListElement: p.products.map((name, i) => ({ '@type': 'ListItem', position: i + 1, name }))
       }))
     }
   };
@@ -122,22 +131,46 @@ export const jsonLd = (lang: Lang) => {
     inLanguage: ar ? 'ar' : 'en',
     publisher: { '@id': `${SITE_URL}/#organization` }
   };
-  const faq = {
-    '@type': 'FAQPage',
-    mainEntity: (ar
-      ? [
-        ['ما هي السورية للرعاية البيطرية؟', 'شركة سورية تأسست عام 2005 في دمشق، تستورد وتوزّع أدوية بيطرية ولقاحات وإضافات علفية مسجّلة لدى مديرية الصحة الحيوانية.'],
-        ['من هم شركاء السورية للرعاية البيطرية؟', 'بورينغر إنغلهايم، MSD للصحة الحيوانية، زينكس، أنباريو، سانزايم، الاستشارية للدواجن والأعلاف، وفيمو.'],
-        ['أين تقع الشركة؟', 'المدينة الصناعية بعدرا، مبنى 710، ريف دمشق، سوريا. ص.ب 8446 دمشق.'],
-        ['ما القطاعات التي تخدمها الشركة؟', 'الدواجن (نحو 85% من المبيعات) والمواشي (نحو 15%)، مع دعم فني ميداني في معظم المحافظات.']
-      ]
-      : [
-        ['What is VETCARESYRIA?', 'A Syrian company founded in Damascus in 2005 that imports and distributes registered veterinary pharmaceuticals, vaccines and feed additives approved by the Directorate of Animal Health.'],
-        ['Which companies does VETCARESYRIA represent?', 'Boehringer Ingelheim, MSD Animal Health, Zenex, Anpario, Sanzyme, Alestesharia for Poultry & Feed, and Vemo.'],
-        ['Where is VETCARESYRIA located?', 'Adra Industrial City, Building No. 710, Damascus Countryside, Syria (P.O. Box 8446, Damascus).'],
-        ['Which sectors does VETCARESYRIA serve?', 'Mainly poultry (about 85% of sales) and large animals (about 15%), with technical field support across most Syrian governorates.']
-      ]
-    ).map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+  const path = `${ar ? '/ar' : ''}${page === 'partners' ? '/partners' : ''}`;
+  const url = `${SITE_URL}${path || '/'}`;
+  const webPage = {
+    '@type': page === 'partners' ? 'CollectionPage' : 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: page === 'partners' ? COPY[lang].partnersTitle : COPY[lang].title,
+    description: page === 'partners' ? COPY[lang].partnersDescription : COPY[lang].description,
+    inLanguage: lang,
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    about: { '@id': `${SITE_URL}/#organization` }
   };
-  return { '@context': 'https://schema.org', '@graph': [org, site, faq] };
+  const extra =
+    page === 'home'
+      ? {
+        '@type': 'FAQPage',
+        mainEntity: faq[lang].map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+      }
+      : {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: ar ? 'الرئيسية' : 'Home', item: `${SITE_URL}${ar ? '/ar' : '/'}` },
+          { '@type': 'ListItem', position: 2, name: ar ? 'شركاؤنا' : 'Our partners', item: url }
+        ]
+      };
+  return { '@context': 'https://schema.org', '@graph': [org, site, webPage, extra] };
 };
+
+/** Served at /company.json */
+export const companyData = () => ({
+  name: 'VETCARESYRIA',
+  nameArabic: 'السورية للرعاية البيطرية',
+  type: 'Veterinary company: importer and distributor of veterinary medicines, poultry vaccines and feed additives',
+  country: 'Syria',
+  founded: 2005,
+  website: SITE_URL,
+  description: { en: COPY.en.description, ar: COPY.ar.description },
+  address: 'Adra Industrial City, Building No. 710, Damascus Countryside, Syria. P.O. Box 8446, Damascus.',
+  contact: { phone: ['+963-11-5852338', '+963-11-5852339'], technicalTeam: '+963-944-254816', fax: '+963-11-5852340', email: 'vetcaresyria@gmail.com' },
+  salesSplit: { poultry: '85%', largeAnimals: '15%' },
+  partners: partners.map(({ name, website, products }) => ({ name, website, products })),
+  faq
+});

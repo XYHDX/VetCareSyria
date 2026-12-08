@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Mail, Phone, MapPin, Globe, Printer } from 'lucide-react';
+import { Mail, Phone, MapPin, Globe, Mailbox } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { getNavLinks } from '@/config/navigation';
 import { href } from '@/lib/i18n';
@@ -42,26 +42,26 @@ const Footer = () => {
             <h3 className="eyebrow mb-5 text-vcs-mist">{isArabic ? 'التواصل' : 'Contact'}</h3>
             <ul className="space-y-3 text-sm text-white/85">
               <li className="flex items-start gap-3">
-                <MapPin className="mt-1 h-5 w-5 shrink-0 text-vcs-amber" />
+                <MapPin className="h-5 w-5 shrink-0 rtl:-translate-y-0.5 text-vcs-amber" />
                 <span>{isArabic ? 'سوريا، ريف دمشق، المدينة الصناعية بعدرا، مبنى 710' : contactDetails.address}</span>
               </li>
               <li className="flex items-start gap-3">
-                <Printer className="mt-1 h-5 w-5 shrink-0 text-vcs-amber" />
-                <span>{contactDetails.poBox}</span>
+                <Mailbox className="h-5 w-5 shrink-0 rtl:-translate-y-0.5 text-vcs-amber" />
+                <span>{isArabic ? 'ص.ب 8446، دمشق، سوريا' : contactDetails.poBox}</span>
               </li>
               <li className="flex items-start gap-3">
-                <Phone className="mt-1 h-5 w-5 shrink-0 text-vcs-amber" />
-                <div dir="ltr">
-                  <a href={`tel:${contactDetails.phone}`} className="transition-colors hover:text-vcs-amber">{contactDetails.phoneDisplay}</a>
-                  <div className="text-sm text-white/60">{isArabic ? 'فاكس' : 'Fax'} {contactDetails.fax.replace('+', '')}</div>
+                <Phone className="h-5 w-5 shrink-0 rtl:-translate-y-0.5 text-vcs-amber" />
+                <div>
+                  <a href={`tel:${contactDetails.phone}`} dir="ltr" className="transition-colors hover:text-vcs-amber">{contactDetails.phoneDisplay}</a>
+                  <div className="text-sm text-white/60">{isArabic ? 'فاكس' : 'Fax'} <bdi dir="ltr">{contactDetails.fax.replace('+', '')}</bdi></div>
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <Mail className="mt-1 h-5 w-5 shrink-0 text-vcs-amber" />
+                <Mail className="h-5 w-5 shrink-0 rtl:-translate-y-0.5 text-vcs-amber" />
                 <a href={`mailto:${contactDetails.email}`} className="transition-colors hover:text-vcs-amber">{contactDetails.email}</a>
               </li>
               <li className="flex items-start gap-3">
-                <Globe className="mt-1 h-5 w-5 shrink-0 text-vcs-amber" />
+                <Globe className="h-5 w-5 shrink-0 rtl:-translate-y-0.5 text-vcs-amber" />
                 <a href={`https://${contactDetails.website}`} className="transition-colors hover:text-vcs-amber" target="_blank" rel="noreferrer">{contactDetails.website}</a>
               </li>
             </ul>
@@ -72,15 +72,15 @@ const Footer = () => {
             <ul className="space-y-2.5 text-sm">
               {getNavLinks(isArabic).map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="group inline-flex items-center gap-2 text-white/85 transition-colors hover:text-white">
-                    <span className="h-[2px] w-0 bg-vcs-amber transition-all duration-300 group-hover:w-4" />
+                  <Link href={link.href} className="group inline-flex items-center text-white/85 transition-colors hover:text-white">
+                    <span className="h-[2px] w-0 bg-vcs-amber transition-all duration-300 group-hover:me-2 group-hover:w-4" />
                     {link.label}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href={href(language, '/partners')} className="group inline-flex items-center gap-2 text-white/85 transition-colors hover:text-white">
-                  <span className="h-[2px] w-0 bg-vcs-amber transition-all duration-300 group-hover:w-4" />
+                <Link href={href(language, '/partners')} className="group inline-flex items-center text-white/85 transition-colors hover:text-white">
+                  <span className="h-[2px] w-0 bg-vcs-amber transition-all duration-300 group-hover:me-2 group-hover:w-4" />
                   {isArabic ? 'كل الشركاء' : 'All partners'}
                 </Link>
               </li>

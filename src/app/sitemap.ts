@@ -5,12 +5,16 @@ export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const pages = ['', '/partners'];
-  return pages.map((p) => ({
-    url: `${SITE_URL}${p || '/'}`,
-    lastModified: now,
-    changeFrequency: 'monthly',
-    priority: p === '' ? 1 : 0.8,
-    alternates: { languages: { en: `${SITE_URL}${p || '/'}`, ar: `${SITE_URL}/ar${p}` } }
-  }));
+  // every language version is its own entry, and each lists all its alternates
+  return ['', '/partners'].flatMap((p) => {
+    const en = `${SITE_URL}${p || '/'}`;
+    const ar = `${SITE_URL}/ar${p}`;
+    return [en, ar].map((url) => ({
+      url,
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: p === '' ? 1 : 0.8,
+      alternates: { languages: { en, ar, 'x-default': en } }
+    }));
+  });
 }

@@ -36,7 +36,7 @@ const ProfessionalSummary = () => {
         <div>
           <Reveal>
             <p className="eyebrow text-vcs-teal">{isArabic ? 'من نحن' : 'Who we are'}</p>
-            <h2 className={`mt-4 font-display text-4xl font-bold text-vcs-deep md:text-5xl ${isArabic ? 'leading-normal md:leading-normal' : 'leading-tight'}`}>
+            <h2 className="mt-4 font-display text-4xl font-bold leading-tight text-vcs-deep md:text-5xl">
               {isArabic ? 'شريك مربي الدواجن السوريين منذ 2005' : 'Partner to Syrian Poultry farmers since 2005'}
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-vcs-charcoal/85">

@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next';
 import '../globals.css';
 import { fontVars } from '../fonts';
 import { pageMetadata } from '@/lib/seo';
-import JsonLd from '@/components/seo/JsonLd';
 import PointerFX from '@/components/motion/PointerFX';
 
 export const metadata: Metadata = pageMetadata('ar', 'home');
@@ -12,7 +11,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="ar" dir="rtl">
       <body className={`${fontVars} antialiased bg-background text-foreground`}>
-        <JsonLd lang="ar" />
         {children}
         <PointerFX />
       </body>

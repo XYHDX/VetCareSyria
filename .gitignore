@@ -11,3 +11,6 @@ tsconfig.tsbuildinfo
 
 # static export
 /out/
+
+# business documents: this repository is public
+/purchase-orders/

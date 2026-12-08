@@ -9,6 +9,7 @@ import StatsBand from '@/components/home/StatsBand';
 import VisionMission from '@/components/home/VisionMission';
 import PhotoBand from '@/components/home/PhotoBand';
 import Products from '@/components/home/Products';
+import Faq from '@/components/home/Faq';
 import Contact from '@/components/home/Contact';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { MotionRoot } from '@/components/motion/Motion';
@@ -31,6 +32,7 @@ export default function HomePage({ lang }: { lang: Lang }) {
             <VisionMission />
             <PhotoBand />
             <Products />
+            <Faq />
             <Contact />
           </main>
           <Footer />

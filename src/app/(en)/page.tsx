@@ -1,5 +1,11 @@
 import HomePage from '@/components/pages/HomePage';
+import JsonLd from '@/components/seo/JsonLd';
 
 export default function Page() {
-  return <HomePage lang="en" />;
+  return (
+    <>
+      <JsonLd lang="en" page="home" />
+      <HomePage lang="en" />
+    </>
+  );
 }

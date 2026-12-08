@@ -102,12 +102,12 @@ const Header = () => {
             <Magnetic strength={0.25}>
               <Link
                 href={href(language, '#contact')}
-                className="group relative inline-flex items-center gap-2 overflow-hidden bg-vcs-teal px-5 py-2.5 text-sm font-bold text-white"
+                className="group relative hidden items-center overflow-hidden whitespace-nowrap lg:inline-flex bg-vcs-teal px-5 py-2.5 text-sm font-bold text-white"
               >
                 <span className="absolute inset-0 origin-bottom scale-y-0 bg-vcs-deep transition-transform duration-300 ease-out group-hover:scale-y-100" aria-hidden />
                 <span className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-vcs-amber transition-transform delay-100 duration-300 group-hover:scale-x-100 rtl:origin-right" aria-hidden />
                 <span className="relative">{isArabic ? 'تواصل معنا' : 'Contact us'}</span>
-                <Arrow className="relative h-4 w-0 opacity-0 transition-all duration-300 group-hover:w-4 group-hover:opacity-100" />
+                <Arrow className="relative h-4 w-0 opacity-0 transition-all duration-300 group-hover:ms-2 group-hover:w-4 group-hover:opacity-100" />
               </Link>
             </Magnetic>
           </div>
