@@ -11,7 +11,6 @@ export interface Contact {
   linkedinUrl?: string;
   facebookUrl?: string;
   instagramUrl?: string;
-  twitterUrl?: string;
   whatsappUrl?: string;
   socialHandle?: string;
   showContactForm: boolean;
@@ -31,8 +30,7 @@ export const defaultContactData: Contact = {
   linkedinUrl: '',
   facebookUrl: 'https://www.facebook.com/vetcaresyria',
   instagramUrl: 'https://www.instagram.com/vetcaresyria',
-  twitterUrl: 'https://x.com/vetcaresyria',
-  whatsappUrl: '',
+  whatsappUrl: 'https://wa.me/963944254816',
   socialHandle: '@vetcaresyria',
   showContactForm: true,
   emailNotifications: true
