@@ -92,7 +92,7 @@ export const jsonLd = (lang: Lang) => {
     ],
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Adra Industrial City, Chemical Zone, Building No. 710',
+      streetAddress: 'Adra Industrial City, Building No. 710',
       addressLocality: 'Adra',
       addressRegion: 'Damascus Countryside',
       postOfficeBoxNumber: '8446',
@@ -128,13 +128,13 @@ export const jsonLd = (lang: Lang) => {
       ? [
         ['ما هي السورية للرعاية البيطرية؟', 'شركة سورية تأسست عام 2005 في دمشق، تستورد وتوزّع أدوية بيطرية ولقاحات وإضافات علفية مسجّلة لدى مديرية الصحة الحيوانية.'],
         ['من هم شركاء السورية للرعاية البيطرية؟', 'بورينغر إنغلهايم، MSD للصحة الحيوانية، زينكس، أنباريو، سانزايم، الاستشارية للدواجن والأعلاف، وفيمو.'],
-        ['أين تقع الشركة؟', 'المدينة الصناعية بعدرا، المنطقة الكيماوية، مبنى 710، ريف دمشق، سوريا. ص.ب 8446 دمشق.'],
+        ['أين تقع الشركة؟', 'المدينة الصناعية بعدرا، مبنى 710، ريف دمشق، سوريا. ص.ب 8446 دمشق.'],
         ['ما القطاعات التي تخدمها الشركة؟', 'الدواجن (نحو 85% من المبيعات) والمواشي (نحو 15%)، مع دعم فني ميداني في معظم المحافظات.']
       ]
       : [
         ['What is VETCARESYRIA?', 'A Syrian company founded in Damascus in 2005 that imports and distributes registered veterinary pharmaceuticals, vaccines and feed additives approved by the Directorate of Animal Health.'],
         ['Which companies does VETCARESYRIA represent?', 'Boehringer Ingelheim, MSD Animal Health, Zenex, Anpario, Sanzyme, Alestesharia for Poultry & Feed, and Vemo.'],
-        ['Where is VETCARESYRIA located?', 'Adra Industrial City, Chemical Zone, Building No. 710, Damascus Countryside, Syria (P.O. Box 8446, Damascus).'],
+        ['Where is VETCARESYRIA located?', 'Adra Industrial City, Building No. 710, Damascus Countryside, Syria (P.O. Box 8446, Damascus).'],
         ['Which sectors does VETCARESYRIA serve?', 'Mainly poultry (about 85% of sales) and large animals (about 15%), with technical field support across most Syrian governorates.']
       ]
     ).map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))

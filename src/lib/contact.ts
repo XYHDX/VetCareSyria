@@ -24,7 +24,7 @@ export const defaultContactData: Contact = {
   phoneTechnical: '00963-944-254816',
   fax: '00963-11-5852340',
   location:
-    'Syria, Damascus suburb, Adra industrial city, chemical zone, building No 710',
+    'Syria, Damascus suburb, Adra industrial city, building No 710',
   poBox: '8446, Damascus, Syria',
   website: 'www.vetcaresyria.com',
   linkedinUrl: '',

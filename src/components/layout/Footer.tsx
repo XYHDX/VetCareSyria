@@ -7,7 +7,7 @@ import { getNavLinks } from '@/config/navigation';
 import { href } from '@/lib/i18n';
 
 const defaultContact = {
-  address: 'Syria, Damascus suburb, Adra industrial city, chemical zone, building No 710',
+  address: 'Syria, Damascus suburb, Adra industrial city, building No 710',
   poBox: 'P.O. Box 8446, Damascus, Syria',
   phone: '+963115852338',
   phoneDisplay: '00963-11-5852338 / 5852339',
@@ -43,7 +43,7 @@ const Footer = () => {
             <ul className="space-y-3 text-sm text-white/85">
               <li className="flex items-start gap-3">
                 <MapPin className="mt-1 h-5 w-5 shrink-0 text-vcs-amber" />
-                <span>{isArabic ? 'سوريا، ريف دمشق، المدينة الصناعية بعدرا، المنطقة الكيماوية، مبنى 710' : contactDetails.address}</span>
+                <span>{isArabic ? 'سوريا، ريف دمشق، المدينة الصناعية بعدرا، مبنى 710' : contactDetails.address}</span>
               </li>
               <li className="flex items-start gap-3">
                 <Printer className="mt-1 h-5 w-5 shrink-0 text-vcs-amber" />
