@@ -74,11 +74,10 @@ const Hero = () => {
             </Link>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl">
+          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-4xl">
             {[
               isArabic ? 'شركاء عالميون موثوقون' : 'Trusted global partners',
-              isArabic ? 'دعم فني في معظم المدن' : 'Technical support nationwide',
-              isArabic ? 'منتجات معتمدة GMP' : 'GMP-certified products'
+              isArabic ? 'دعم فني في معظم المدن' : 'Technical support nationwide'
             ].map((item) => (
               <div
                 key={item}
