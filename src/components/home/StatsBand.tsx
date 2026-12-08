@@ -48,7 +48,7 @@ const StatsBand = () => {
           </span>
           <p className="text-[15px] font-semibold leading-snug md:text-base">
             {isArabic
-              ? 'جميع منتجاتنا مسجّلة ومعتمدة من مديرية الصحة الحيوانية بوزارة الزراعة السورية.'
+              ? 'جميع منتجاتنا مسجّلة ومعتمدة من مديرية الصحة الحيوانية في وزارة الزراعة السورية.'
               : 'Every product we supply is registered and approved by the Syrian Directorate of Animal Health.'}
           </p>
         </motion.div>

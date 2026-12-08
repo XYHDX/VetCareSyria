@@ -38,7 +38,7 @@ const Hero = () => {
             className="mt-5 max-w-xl text-base leading-relaxed text-white/80 md:text-lg"
           >
             {isArabic
-              ? 'نستورد ونوزّع أدوية بيطرية ولقاحات وإضافات علفية مسجّلة لدى مديرية الصحة الحيوانية، مع دعم فني في معظم المحافظات السورية.'
+              ? 'نستورد ونوزّع أدوية بيطرية ولقاحات وإضافات علفية مسجّلة لدى مديرية الصحة الحيوانية في وزارة الزراعة السورية، مع دعم فني في معظم المحافظات السورية.'
               : 'We import and distribute registered veterinary pharmaceuticals, vaccines and feed additives — backed by technical support across Syria.'}
           </motion.p>
 
