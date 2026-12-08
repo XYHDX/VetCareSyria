@@ -3,6 +3,7 @@ export interface Contact {
   emailSecondary?: string;
   phone?: string;
   phoneAlt?: string;
+  phoneTechnical?: string;
   fax?: string;
   location?: string;
   poBox?: string;
@@ -21,6 +22,7 @@ export const defaultContactData: Contact = {
   email: 'vetcaresyria@gmail.com',
   phone: '00963-11-5852338',
   phoneAlt: '00963-11-5852339',
+  phoneTechnical: '00963-944-254816',
   fax: '00963-11-5852340',
   location:
     'Syria, Damascus suburb, Adra industrial city, chemical zone, building No 710',

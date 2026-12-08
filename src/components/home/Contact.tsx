@@ -86,15 +86,15 @@ const Contact = () => {
               ? 'تواصل معنا للاستفسار عن توافر المنتجات والوثائق التنظيمية والدعم الفني.'
               : 'Reach us for product availability, registration documents and technical support.'}
           </p>
-          {contact.phone && (
+          {contact.phoneTechnical && (
             <motion.a
-              href={`tel:${contact.phone.replace(/\s+|-/g, '')}`}
+              href={`tel:${contact.phoneTechnical.replace(/\s+|-/g, '')}`}
               whileHover={{ x: isArabic ? -6 : 6 }}
               className="mt-8 inline-flex items-center gap-4 bg-vcs-amber px-7 py-5 font-display text-2xl font-bold text-vcs-deep"
               dir="ltr"
             >
               <Phone className="h-6 w-6" />
-              {contact.phone}
+              {contact.phoneTechnical}
             </motion.a>
           )}
           <div className="relative mt-10 hidden aspect-[3/2] overflow-hidden lg:block">
